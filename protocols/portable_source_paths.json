@@ -1,0 +1,22 @@
+{
+  "protocols/burgers_two_output/isel_R8_b_t150_s8.json": {
+    "original_sha256": "d3e47bd5c6358c344e9492cabf6f74adf0d845d031342205c5b1b2efd26f4d6c",
+    "release_sha256": "42f8101c33b1c9271268d72da80107247112b21fee3feb3b9ff9c6e533df73b5"
+  },
+  "protocols/burgers_two_output/isel_T1_t100_s4.json": {
+    "original_sha256": "f2e2ad571063349506bc8e31b810dc7399b6d2e99f1db8a420fad57e94dfbe7e",
+    "release_sha256": "a1916dde2fc000e606e9646544c0533b2cec71076a5d8722502ce143ed6dec87"
+  },
+  "protocols/burgers_two_output/isel_T3_t150_s4.json": {
+    "original_sha256": "28dc35268902c6c608de87d33971acf0c0c034eeddfd127340c6ab3af6e11400",
+    "release_sha256": "c9287b2d379aadb96e68a56b2415f4637f4cc44b51b87cf5f0376c9069015a0c"
+  },
+  "protocols/burgers_two_output/isel_T5_t100_s8.json": {
+    "original_sha256": "e317980ab1d1a750cef6d2ef2b38f8cdc43b93b763056bde1189d22c75f9542f",
+    "release_sha256": "29fab01b27173fa8cfa7d4a6c821aaa3b2f89b7e4bff7472db3dfd347af38d53"
+  },
+  "results/fno_regularization_confirmation_v1/plan.json": {
+    "original_sha256": "61de9b462f0bea1ada221053c0eae06e9b248ba31877d2ef2fc0f9413eb0acc5",
+    "release_sha256": "e3669602e6bc82997c0ddea60501f1094fd13e70d182bafdb5a435363055d773"
+  }
+}

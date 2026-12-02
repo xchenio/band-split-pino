@@ -1,0 +1,13 @@
+dataset,condition,method,mean_rel_l2,baseline_rel_l2,evidence,source_record
+Burgers,locked_holdout,data_only,0.290253,0.290253,consumed_locked_holdout,results/fno_regularization_confirmation_v1/confirmation.json
+Burgers,locked_holdout,PDE,0.286260,0.290253,consumed_locked_holdout,results/fno_regularization_confirmation_v1/confirmation.json
+Burgers,locked_holdout,gradient,0.286076,0.290253,consumed_locked_holdout,results/fno_regularization_confirmation_v1/confirmation.json
+Burgers,locked_holdout,curvature,0.282820,0.290253,consumed_locked_holdout,results/fno_regularization_confirmation_v1/confirmation.json
+Allen-Cahn,dense,data_only,0.029807542007,0.029807542007,reused_development,results/allen_pointwise_control_v1/summary.json
+Allen-Cahn,dense,full_curvature,0.030543258401,0.029807542007,reused_development,results/allen_pointwise_control_v1/summary.json
+Allen-Cahn,dense,interval,0.028859369444,0.029807542007,reused_development,results/allen_pointwise_control_v1/summary.json
+Allen-Cahn,dense,pointwise,0.028858915527,0.029807542007,reused_development,results/allen_pointwise_control_v1/summary.json
+Allen-Cahn,sparse,data_only,0.128842430473,0.128842430473,reused_development,results/allen_pointwise_control_v1/summary.json
+Allen-Cahn,sparse,full_curvature,0.126755333407,0.128842430473,reused_development,results/allen_pointwise_control_v1/summary.json
+Allen-Cahn,sparse,interval,0.116313092935,0.128842430473,reused_development,results/allen_pointwise_control_v1/summary.json
+Allen-Cahn,sparse,pointwise,0.116321428657,0.128842430473,reused_development,results/allen_pointwise_control_v1/summary.json

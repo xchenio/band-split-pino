@@ -1,0 +1,51 @@
+{
+  "file": "data/allen_cahn_development.npz",
+  "sha256": "da2529d8f99c7ee0e9477afe1bae9c899ec35b1ba94f1b7ef769b5006224e70a",
+  "axes_y": [
+    "trajectory",
+    "time",
+    "space"
+  ],
+  "axes_x": [
+    "trajectory",
+    "space"
+  ],
+  "source_caches": [
+    {
+      "source_cache": "external_data/physics_stress_v1/allen_train_0000.pt",
+      "sha256": "aae3be961a470c32323078d435f8a74fcaa9ea66ed41ad467a16531bbb6c3355",
+      "first_id": 200000,
+      "last_id": 200049
+    },
+    {
+      "source_cache": "external_data/physics_stress_v1/allen_train_0050.pt",
+      "sha256": "f4f45cae62d191b27e454c3641c7de726643b7b532ef6a01ca6fdcd0ab54f79a",
+      "first_id": 200050,
+      "last_id": 200099
+    },
+    {
+      "source_cache": "external_data/physics_stress_v1/allen_val_0000.pt",
+      "sha256": "ea587d68fbc237e563602060ef6c8199f375472add0e623b12a6fd24c7830946",
+      "first_id": 200100,
+      "last_id": 200149
+    },
+    {
+      "source_cache": "external_data/physics_stress_v1/allen_val_0050.pt",
+      "sha256": "68f2546cdc8057ff774720ac14866ff30d500e0703ab19b05904caf544096171",
+      "first_id": 200150,
+      "last_id": 200199
+    },
+    {
+      "source_cache": "external_data/physics_stress_v1/allen_val_0100.pt",
+      "sha256": "0385790b80a9d904de34bd649ca8c3f992c32907224bd76012405dd618d44ce4",
+      "first_id": 200200,
+      "last_id": 200249
+    },
+    {
+      "source_cache": "external_data/physics_stress_v1/allen_val_0150.pt",
+      "sha256": "e48b10f67f336e9f12cf515e2d18e34b5d157ecef948458be87b336f6c8a3609",
+      "first_id": 200250,
+      "last_id": 200299
+    }
+  ]
+}
