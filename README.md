@@ -23,6 +23,16 @@ The [replay script](reproduce.py) checks that the 100 Burgers training, 200 deve
 
 See the [experiment and data index](protocols/README.md) for the split records, calibration rules and paths to each study.
 
+## Replay the Burgers strength extension
+
+[Supplementary Data S1](results/burgers_strength_development_s1/) contains 9,600 field-error scores from 48 fits on the same 200 development trajectories. The extension added two strengths (1 and 3) for all three penalties. Run the following command from the archive root with Python 3.9 or later. It uses only the standard library.
+
+```sh
+python results/burgers_strength_development_s1/replay_strengths.py
+```
+
+At each family's best strength, the PDE residual gave higher mean relative field error than curvature smoothing on the original grid (difference +0.002327) and slightly lower error on the expanded grid (−0.000273). The residual selected the largest tested strength, 3. Both rankings use the development trajectories that selected those strengths. The 18 added fits received no new holdout evaluation.
+
 ## Data
 
 The original Burgers input is [PDEBench Datasets on DaRUS](https://doi.org/10.18419/darus-2986). For training use `1D_Burgers_Sols_Nu0.001.hdf5` with SHA-256 `afeeed1c40ce01d2ba5e1702f4f66b6bf95c65943eb0e4847691e9a10d1cb50d`. It contains 10,000 trajectories, 201 stored times and 1,024 spatial points. The PDE residual in the primary study uses diffusion coefficient 0.001/pi.
