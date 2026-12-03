@@ -37,6 +37,16 @@ def burgers(base):
     summary = read(base / "confirmation.json")
     ids = plan["confirmation_ids"]
     require(len(set(ids)) == len(ids) == summary["trajectories"] == 500, "Burgers cohort size")
+    training_plan = base.parent / "time_fno_baseline_v1" / "plan.json"
+    if training_plan.is_file():
+        split = read(training_plan)
+        train, dev = split["train_ids"], split["val_ids"]
+        require(len(train) == len(set(train)) == 100, "Burgers training cohort size")
+        require(len(dev) == len(set(dev)) == 200, "Burgers development cohort size")
+        require(len(set(train + dev + ids)) == 800, "Overlap across Burgers trajectory splits")
+        print("Burgers split verified: 100 training, 200 development and 500 holdout IDs are disjoint.")
+    else:
+        print("Burgers split check skipped: time_fno_baseline_v1/plan.json is absent from the results directory.")
     means = {}
     print("Burgers locked holdout (500 trajectories; 3 fitted seeds)")
     for arm, models in plan["models"].items():

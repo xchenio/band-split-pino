@@ -2,6 +2,8 @@
 
 Reproducibility materials for experiments on one-dimensional viscous Burgers and periodic Allen–Cahn dynamics. The comparisons hold the operator architecture fixed and vary the training penalty. This archive contains executable code, protocols, split records, numerical results, and synthetic reference data.
 
+The original experiments are archived at [commit 26f39cc](https://github.com/xchenio/pde-physics-vs-smoothness-repro/tree/26f39cccbe531c0418255b2e21e4b6dc4654bd24). The Burgers holdout results below use the development grid of three penalty strengths (0.03, 0.1 and 0.3).
+
 ## Recompute the reported comparisons
 
 From the archive root, with Python and NumPy installed:
@@ -10,14 +12,14 @@ From the archive root, with Python and NumPy installed:
 python reproduce.py
 ```
 
-This recomputes contrasts from archived per-trajectory error records and verifies the synthetic evaluation data. It uses no GPU or upstream Burgers download. The uncertainty intervals in the two confirmation experiments resample trajectories conditional on the fitted training seeds.
+The [replay script](reproduce.py) checks that the 100 Burgers training, 200 development and 500 holdout trajectories are disjoint, recomputes the paired contrasts and verifies the synthetic evaluation data. It runs on CPU using the archived records. The uncertainty intervals in the two confirmation experiments resample trajectories conditional on the fitted training seeds.
 
 | Comparison | Evidence in this archive | What to look for |
 |---|---|---|
-| Burgers, locked holdout | Paired errors on 500 trajectories, three model seeds, five prespecified contrasts | Mean relative field errors are 0.290253 (data only), 0.286260 (PDE), 0.286076 (gradient), and 0.282820 (curvature). |
+| Burgers, locked holdout | [Paired errors](results/fno_regularization_confirmation_v1/runs) on 500 trajectories, three model seeds, [five prespecified contrasts](results/fno_regularization_confirmation_v1/plan.json) | Mean relative field errors are 0.290253 (data only), 0.286260 (PDE), 0.286076 (gradient), and 0.282820 (curvature). |
 | Burgers, sparse/noisy labels and sample-count/resolution | Archived secondary comparisons on reused splits | In the two-output study, the residual operates on standardized predictions. The small-sample fits share normalization from the original 1,000-trajectory pool. |
-| Allen–Cahn, interval versus pointwise residual | Development records and a separate evaluation of 24 frozen fits on 200 newly generated trajectories | On the 200 trajectories, interval minus pointwise mean field error is about +4.52e-7 with dense labels and -8.15e-6 with endpoint labels. These trajectories have already been evaluated. |
-| Allen–Cahn, residual cross term | Strength selection and held-back assessment within the historical development pool | With endpoint labels, mean interior errors are 0.125062 (selected curvature), 0.062358 (complete residual), and 0.057811 (separate squared terms). The latter incurs higher endpoint errors. The prespecified rule stopped the experiment at development. |
+| Allen–Cahn, interval versus pointwise residual | [Development records](results/allen_pointwise_control_v1/summary.json) and [evaluation of 24 frozen fits](results/allen_cahn_fresh_confirmation_v2/summary.json) on 200 newly generated trajectories | On the 200 trajectories, interval minus pointwise mean field error is about +4.52e-7 with dense labels and -8.15e-6 with endpoint labels. These trajectories have already been evaluated. |
+| Allen–Cahn, residual cross term | [Strength selection and held-back assessment](results/allen_coupling_dev_v1/summary.json) within the historical development pool | With endpoint labels, mean interior errors are 0.125062 (selected curvature), 0.062358 (complete residual), and 0.057811 (separate squared terms). The latter incurs higher endpoint errors. The prespecified rule stopped the experiment at development. |
 
 See the [experiment and data index](protocols/README.md) for the split records, calibration rules and paths to each study.
 
