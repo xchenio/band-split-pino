@@ -9,13 +9,19 @@ Official open-source implementation, pre-registered experimental protocols, pseu
 
 ## Method Overview
 
-1. **Orthogonal Spectral Band-Splitting ($\mathcal{P}_{\le M}\mathcal{R}(u) \perp \Delta\mathcal{P}_{>M}u$)**  
-   Decomposes the Fourier spectrum at the resolved cutoff $M$: enforces dealiased governing PDE dynamics $\mathcal{P}_{\le M}\mathcal{R}(u)$ (3/2-rule quadratic Burgers / 2D vorticity advection; $2\times$-grid cubic Allen–Cahn reaction) exclusively on low wavenumbers $|k|_\infty \le M$, while applying fourth-order coercive biharmonic tail damping $\|\Delta\mathcal{P}_{>M}u\|_2^2$ exclusively on unresolved modes $|k|_\infty > M$, balanced via a clamped 25-step exponential moving average (EMA-25) of parameter-gradient norms. By Parseval's identity, the two operators act on mutually orthogonal subspaces: zero smoothing bias enters the resolved physical manifold, while nonlinear high-to-low wavenumber backscatter is suppressed during multi-step rollouts.
+1. **Orthogonal Spectral Band-Splitting** ($`\mathcal{P}_{\le M}\mathcal{R}(u) \perp \Delta\mathcal{P}_{\gt M}u`$)
 
-2. **Conservation-Preserving Convex-Relaxation Hard-IC**  
-   Standard additive Hard-IC parameterizations $u_0(x) + g(t)N_\theta$ carry a stationary-fluctuation transport tax whenever advective shock translation decorrelates $u(t)$ from $u_0$, compounded by horizon-gate gradient starvation at early times. Our partition-of-unity Convex-Relaxation Hard-IC ansatz:
-   $$\widehat{u}_\theta(t, x) = u_0(x) - \bigl(1 - e^{-t/\tau_{\mathrm{ic}}}\bigr)\bigl(u_0(x) - \bar{u}_0\bigr) + \bigl(1 - e^{-t/\tau_{\mathrm{ic}}}\bigr) s N_\theta(t, x, u_0), \qquad \tau_{\mathrm{ic}} = \tfrac{1}{2} t_1$$
-   guarantees bit-exact IEEE-754 initial-condition identity at $t = 0$ (`0` ULPs via `-torch.expm1(-t / tau)`), preserves spatial mean mass $\bar{u}_0$ as $t$ grows, and eliminates both phase-decorrelation norm inflation and early-time gradient starvation.
+   Decomposes the Fourier spectrum at the resolved cutoff $`M`$: enforces dealiased governing PDE dynamics $`\mathcal{P}_{\le M}\mathcal{R}(u)`$ (3/2-rule quadratic Burgers / 2D vorticity advection; $`2\times`$-grid cubic Allen–Cahn reaction) exclusively on low wavenumbers $`|k|_\infty \le M`$, while applying fourth-order coercive biharmonic tail damping $`\|\Delta\mathcal{P}_{\gt M}u\|_2^2`$ exclusively on unresolved modes $`|k|_\infty \gt M`$, balanced via a clamped 25-step exponential moving average (EMA-25) of parameter-gradient norms. By Parseval's identity, the two operators act on mutually orthogonal subspaces: zero smoothing bias enters the resolved physical manifold, while nonlinear high-to-low wavenumber backscatter is suppressed during multi-step rollouts.
+
+2. **Conservation-Preserving Convex-Relaxation Hard-IC**
+
+   Standard additive Hard-IC parameterizations $`u_0(x) + g(t)N_\theta`$ carry a stationary-fluctuation transport tax whenever advective shock translation decorrelates $`u(t)`$ from $`u_0`$, compounded by horizon-gate gradient starvation at early times. Our partition-of-unity Convex-Relaxation Hard-IC ansatz:
+
+   ```math
+   \widehat{u}_\theta(t, x) = u_0(x) - \bigl(1 - e^{-t/\tau_{\mathrm{ic}}}\bigr)\bigl(u_0(x) - \bar{u}_0\bigr) + \bigl(1 - e^{-t/\tau_{\mathrm{ic}}}\bigr) s N_\theta(t, x, u_0), \qquad \tau_{\mathrm{ic}} = \tfrac{1}{2} t_1
+   ```
+
+   guarantees bit-exact IEEE-754 initial-condition identity at $`t = 0`$ (`0` ULPs via `-torch.expm1(-t / tau)`), preserves spatial mean mass $`\bar{u}_0`$ as $`t`$ grows, and eliminates both phase-decorrelation norm inflation and early-time gradient starvation.
 
 ---
 
