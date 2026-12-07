@@ -1,0 +1,339 @@
+{
+  "plan_sha256": "d59fb7a0fde23e1f17ddfd656a794c32f95b0c5dae23907918192fa90fc31228",
+  "scope": "mechanistic_development_split_ablation_all_10000_pdebench_ids_registered",
+  "val_trajectories": 200,
+  "dense_horizon": "t in [0.00, 1.00], 101 snapshots (dt = 0.01); early transient = t in [0.01, 0.09] (9 unseen snapshots)",
+  "pairing_verified": true,
+  "arms": {
+    "soft_band_split": {
+      "primary_field": 0.2645636169997682,
+      "per_seed_primary": [
+        0.25489690430519524,
+        0.2729401043652642,
+        0.2658538423288451
+      ],
+      "initial_t0_field": 0.09420054697447601,
+      "early_transient_0p01_0p09_field": 0.19621033407364818,
+      "dense_101_continuous_0_to_1_field": 0.2666283176181103,
+      "by_time_5": [
+        0.094200546974476,
+        0.22730036909638496,
+        0.2633161978515683,
+        0.2795324546047658,
+        0.2881054464463537
+      ],
+      "gradient_relative": 0.9523374741397492,
+      "curvature_relative": 1.125484767808203,
+      "high_band_65_128_curvature_share": 0.8603932809976419
+    },
+    "naive_hard_ic_band_split": {
+      "primary_field": 0.4320201844260491,
+      "per_seed_primary": [
+        0.4342245325238825,
+        0.4328072727303278,
+        0.429028748023937
+      ],
+      "initial_t0_field": 0.0,
+      "early_transient_0p01_0p09_field": 0.3083027358325932,
+      "dense_101_continuous_0_to_1_field": 0.41385022139009237,
+      "by_time_5": [
+        0.0,
+        0.4425207499887272,
+        0.4530910711549607,
+        0.43373269825122573,
+        0.39873621830928263
+      ],
+      "gradient_relative": 1.0334493126858355,
+      "curvature_relative": 1.148119520412178,
+      "high_band_65_128_curvature_share": 0.8568825675798765
+    },
+    "fast_gate_hard_ic_band_split": {
+      "primary_field": 0.3644596433134139,
+      "per_seed_primary": [
+        0.37210986187713774,
+        0.3748354348039091,
+        0.34643363325919496
+      ],
+      "initial_t0_field": 0.0,
+      "early_transient_0p01_0p09_field": 0.27647493542291873,
+      "dense_101_continuous_0_to_1_field": 0.3539379822188628,
+      "by_time_5": [
+        0.0,
+        0.3637976075073584,
+        0.36164558471941316,
+        0.37025712279975703,
+        0.36213825822712686
+      ],
+      "gradient_relative": 1.0207020472246577,
+      "curvature_relative": 1.1598620639477955,
+      "high_band_65_128_curvature_share": 0.8569939845107707
+    },
+    "relax_hard_ic_data_only": {
+      "primary_field": 0.2669049718119043,
+      "per_seed_primary": [
+        0.2609253395231807,
+        0.2689350229130494,
+        0.2708545529994828
+      ],
+      "initial_t0_field": 0.0,
+      "early_transient_0p01_0p09_field": 0.20390635877725638,
+      "dense_101_continuous_0_to_1_field": 0.280640868993316,
+      "by_time_5": [
+        0.0,
+        0.1897146879676095,
+        0.2751875777446488,
+        0.29908211134638557,
+        0.3036355101889734
+      ],
+      "gradient_relative": 1.0263838047914107,
+      "curvature_relative": 1.584535571819779,
+      "high_band_65_128_curvature_share": 0.8647143503043132
+    },
+    "relax_hard_ic_band_split": {
+      "primary_field": 0.25132796002054475,
+      "per_seed_primary": [
+        0.2442022662421002,
+        0.2549095982298128,
+        0.25487201558972133
+      ],
+      "initial_t0_field": 0.0,
+      "early_transient_0p01_0p09_field": 0.19148561446439682,
+      "dense_101_continuous_0_to_1_field": 0.2590022186100604,
+      "by_time_5": [
+        0.0,
+        0.19892821007614994,
+        0.24509244392895627,
+        0.2764308538244153,
+        0.28486033225265756
+      ],
+      "gradient_relative": 0.9589270947821973,
+      "curvature_relative": 1.184859538135868,
+      "high_band_65_128_curvature_share": 0.8661690058984105
+    },
+    "soft_data_only": {
+      "primary_field": 0.27094937997030666,
+      "per_seed_primary": [
+        0.26373249380890473,
+        0.27877030193884683,
+        0.2703453441631684
+      ],
+      "initial_t0_field": 0.0972514031878099,
+      "early_transient_0p01_0p09_field": 0.20152870125818775,
+      "dense_101_continuous_0_to_1_field": 0.28228431788791103,
+      "by_time_5": [
+        0.09725140318780993,
+        0.20279545507433452,
+        0.27619769949137435,
+        0.2974005696913599,
+        0.30740379562415776
+      ],
+      "gradient_relative": 1.0072466294780231,
+      "curvature_relative": 1.4848563634812304,
+      "high_band_65_128_curvature_share": 0.8615666378743043
+    },
+    "soft_curvature_r1": {
+      "primary_field": 0.2627007040278719,
+      "per_seed_primary": [
+        0.2558523345523825,
+        0.26880248219366293,
+        0.2634472953375702
+      ],
+      "initial_t0_field": 0.09095386886879013,
+      "early_transient_0p01_0p09_field": 0.19529180590907455,
+      "dense_101_continuous_0_to_1_field": 0.2702612469228196,
+      "by_time_5": [
+        0.09095386886879013,
+        0.2060732585740667,
+        0.26370619813161583,
+        0.28424966378883704,
+        0.2967736956169681
+      ],
+      "gradient_relative": 0.9696483330076903,
+      "curvature_relative": 1.4229685101154406,
+      "high_band_65_128_curvature_share": 0.8606783522000295
+    },
+    "soft_physics_r3": {
+      "primary_field": 0.2624278387357586,
+      "per_seed_primary": [
+        0.2551642592002414,
+        0.27013245177160966,
+        0.2619868052354247
+      ],
+      "initial_t0_field": 0.09804689801592366,
+      "early_transient_0p01_0p09_field": 0.19335941714611563,
+      "dense_101_continuous_0_to_1_field": 0.27009784718785584,
+      "by_time_5": [
+        0.09804689801592366,
+        0.20455918587682578,
+        0.2620609259511608,
+        0.2855334794645512,
+        0.2975577636504965
+      ],
+      "gradient_relative": 0.9724881596738646,
+      "curvature_relative": 1.4046617074825962,
+      "high_band_65_128_curvature_share": 0.8626050007970597
+    }
+  },
+  "contrasts": {
+    "gate_conditioning_gain": {
+      "left": "fast_gate_hard_ic_band_split",
+      "right": "naive_hard_ic_band_split",
+      "primary_4time_difference": -0.06756054111263517,
+      "primary_4time_relative_gain": 0.15638283475664738,
+      "primary_4time_ci95": [
+        -0.07383256820002038,
+        -0.0614362449240064
+      ],
+      "early_transient_0p01_0p09_difference": -0.03182780040967444,
+      "early_transient_0p01_0p09_ci95": [
+        -0.03946175853891654,
+        -0.024202508922779458
+      ],
+      "dense_101_0_to_1_difference": -0.05991223917122955,
+      "dense_101_0_to_1_ci95": [
+        -0.06634764065166873,
+        -0.05341392570998049
+      ]
+    },
+    "ic_relaxation_gain": {
+      "left": "relax_hard_ic_band_split",
+      "right": "fast_gate_hard_ic_band_split",
+      "primary_4time_difference": -0.11313168329286913,
+      "primary_4time_relative_gain": 0.3104093563401272,
+      "primary_4time_ci95": [
+        -0.12246578909530301,
+        -0.10396156197405709
+      ],
+      "early_transient_0p01_0p09_difference": -0.08498932095852198,
+      "early_transient_0p01_0p09_ci95": [
+        -0.09252099918647841,
+        -0.07768684416147736
+      ],
+      "dense_101_0_to_1_difference": -0.0949357636088024,
+      "dense_101_0_to_1_ci95": [
+        -0.10414065143688912,
+        -0.0857850560467286
+      ]
+    },
+    "total_hard_ic_recovery": {
+      "left": "relax_hard_ic_band_split",
+      "right": "naive_hard_ic_band_split",
+      "primary_4time_difference": -0.1806922244055043,
+      "primary_4time_relative_gain": 0.41824949601731914,
+      "primary_4time_ci95": [
+        -0.1945434878707124,
+        -0.1672965588428733
+      ],
+      "early_transient_0p01_0p09_difference": -0.11681712136819641,
+      "early_transient_0p01_0p09_ci95": [
+        -0.12666047473051237,
+        -0.10696735841359095
+      ],
+      "dense_101_0_to_1_difference": -0.15484800278003197,
+      "dense_101_0_to_1_ci95": [
+        -0.168352427133551,
+        -0.14160144487622406
+      ]
+    },
+    "band_split_gain_within_relax_hard_ic": {
+      "left": "relax_hard_ic_band_split",
+      "right": "relax_hard_ic_data_only",
+      "primary_4time_difference": -0.015577011791359561,
+      "primary_4time_relative_gain": 0.05836163967128021,
+      "primary_4time_ci95": [
+        -0.01868093891544368,
+        -0.012579668186008806
+      ],
+      "early_transient_0p01_0p09_difference": -0.012420744312859564,
+      "early_transient_0p01_0p09_ci95": [
+        -0.014783988639831675,
+        -0.010125637832845879
+      ],
+      "dense_101_0_to_1_difference": -0.02163865038325558,
+      "dense_101_0_to_1_ci95": [
+        -0.024715467180231994,
+        -0.01866160045786277
+      ]
+    },
+    "relax_hard_ic_vs_soft_physics_r3": {
+      "left": "relax_hard_ic_band_split",
+      "right": "soft_physics_r3",
+      "primary_4time_difference": -0.011099878715213824,
+      "primary_4time_relative_gain": 0.04229687966294769,
+      "primary_4time_ci95": [
+        -0.013881555345460747,
+        -0.008418193790831504
+      ],
+      "early_transient_0p01_0p09_difference": -0.001873802681718864,
+      "early_transient_0p01_0p09_ci95": [
+        -0.006791201582211732,
+        0.0028758106833382518
+      ],
+      "dense_101_0_to_1_difference": -0.011095628577795436,
+      "dense_101_0_to_1_ci95": [
+        -0.013607035052275885,
+        -0.008699705517094298
+      ]
+    },
+    "relax_hard_ic_vs_soft_curvature_r1": {
+      "left": "relax_hard_ic_band_split",
+      "right": "soft_curvature_r1",
+      "primary_4time_difference": -0.011372744007327115,
+      "primary_4time_relative_gain": 0.04329163886108389,
+      "primary_4time_ci95": [
+        -0.01438234829412548,
+        -0.008477912175101946
+      ],
+      "early_transient_0p01_0p09_difference": -0.003806191444677742,
+      "early_transient_0p01_0p09_ci95": [
+        -0.008940780884270237,
+        0.0011337293375016247
+      ],
+      "dense_101_0_to_1_difference": -0.011259028312759203,
+      "dense_101_0_to_1_ci95": [
+        -0.01387767285310172,
+        -0.008646069173666638
+      ]
+    },
+    "relax_hard_ic_vs_soft_band_split": {
+      "left": "relax_hard_ic_band_split",
+      "right": "soft_band_split",
+      "primary_4time_difference": -0.01323565697922343,
+      "primary_4time_relative_gain": 0.050028258342246,
+      "primary_4time_ci95": [
+        -0.015932160235945365,
+        -0.010650822710327239
+      ],
+      "early_transient_0p01_0p09_difference": -0.004724719609251394,
+      "early_transient_0p01_0p09_ci95": [
+        -0.009166864944834098,
+        -0.0005098085128692339
+      ],
+      "dense_101_0_to_1_difference": -0.007626099008049856,
+      "dense_101_0_to_1_ci95": [
+        -0.009918535446185083,
+        -0.005231535143012508
+      ]
+    },
+    "soft_band_split_vs_soft_physics_r3": {
+      "left": "soft_band_split",
+      "right": "soft_physics_r3",
+      "primary_4time_difference": 0.002135778264009602,
+      "primary_4time_relative_gain": -0.008138535432439925,
+      "primary_4time_ci95": [
+        0.0004967108060843115,
+        0.0037029396467256697
+      ],
+      "early_transient_0p01_0p09_difference": 0.00285091692753253,
+      "early_transient_0p01_0p09_ci95": [
+        0.0012376078420720381,
+        0.004400593079971336
+      ],
+      "dense_101_0_to_1_difference": -0.0034695295697455796,
+      "dense_101_0_to_1_ci95": [
+        -0.005086076933631602,
+        -0.001883663825773175
+      ]
+    }
+  }
+}

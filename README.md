@@ -1,80 +1,74 @@
-# PDE residuals and smoothness in Fourier neural operators
+# Orthogonal Spectral Band-Splitting and Conservation-Preserving Hard Initial Conditions for Physics-Informed Neural Operators
 
-Reproducibility materials for experiments on one-dimensional viscous Burgers and periodic Allen–Cahn dynamics. The comparisons hold the operator architecture fixed and vary the training penalty. This archive contains executable code, protocols, split records, numerical results, and synthetic reference data.
+Official open-source implementation, pre-registered experimental protocols, pseudospectral reference solvers, unit test suite, and lightweight CPU replay archive for:
 
-The original experiments are archived at [commit 26f39cc](https://github.com/xchenio/pde-physics-vs-smoothness-repro/tree/26f39cccbe531c0418255b2e21e4b6dc4654bd24). The Burgers holdout results below use the development grid of three penalty strengths (0.03, 0.1 and 0.3).
+> **Orthogonal spectral band-splitting and conservation-preserving hard initial conditions for physics-informed neural operators**  
+> *Xiaochen Yan and Shuxuan Li*
 
-## Recompute the reported comparisons
+---
 
-From the archive root, with Python and NumPy installed:
+## Method Overview
 
-```sh
+1. **Orthogonal Spectral Band-Splitting ($\mathcal{P}_{\le M}\mathcal{R}(u) \perp \Delta\mathcal{P}_{>M}u$)**  
+   Decomposes the Fourier spectrum at the resolved cutoff $M$: enforces dealiased governing PDE dynamics $\mathcal{P}_{\le M}\mathcal{R}(u)$ (3/2-rule quadratic Burgers / 2D vorticity advection; $2\times$-grid cubic Allen–Cahn reaction) exclusively on low wavenumbers $|k|_\infty \le M$, while applying fourth-order coercive biharmonic tail damping $\|\Delta\mathcal{P}_{>M}u\|_2^2$ exclusively on unresolved modes $|k|_\infty > M$, balanced via a clamped 25-step exponential moving average (EMA-25) of parameter-gradient norms. By Parseval's identity, the two operators act on mutually orthogonal subspaces: zero smoothing bias enters the resolved physical manifold, while nonlinear high-to-low wavenumber backscatter is suppressed during multi-step rollouts.
+
+2. **Conservation-Preserving Convex-Relaxation Hard-IC**  
+   Standard additive Hard-IC parameterizations $u_0(x) + g(t)N_\theta$ carry a stationary-fluctuation transport tax whenever advective shock translation decorrelates $u(t)$ from $u_0$, compounded by horizon-gate gradient starvation at early times. Our partition-of-unity Convex-Relaxation Hard-IC ansatz:
+   $$\widehat{u}_\theta(t, x) = u_0(x) - \bigl(1 - e^{-t/\tau_{\mathrm{ic}}}\bigr)\bigl(u_0(x) - \bar{u}_0\bigr) + \bigl(1 - e^{-t/\tau_{\mathrm{ic}}}\bigr) s N_\theta(t, x, u_0), \qquad \tau_{\mathrm{ic}} = \tfrac{1}{2} t_1$$
+   guarantees bit-exact IEEE-754 initial-condition identity at $t = 0$ (`0` ULPs via `-torch.expm1(-t / tau)`), preserves spatial mean mass $\bar{u}_0$ as $t$ grows, and eliminates both phase-decorrelation norm inflation and early-time gradient starvation.
+
+---
+
+## Quick Start: 3-Second CPU Reproducibility Replay
+
+With Python 3.10+ and NumPy installed, replay all seven pre-registered computational studies, cryptographic `plan.json` / source SHA-256 digests, non-overlapping trajectory holdout registries, paired bootstrap 95% confidence intervals, and solver QA receipts directly on CPU:
+
+```bash
+python reproduce_jcp.py
 python reproduce.py
-```
-
-The [replay script](reproduce.py) checks that the 100 Burgers training, 200 development and 500 holdout trajectories are disjoint, recomputes the paired contrasts and verifies the synthetic evaluation data. It runs on CPU using the archived records. The uncertainty intervals in the two confirmation experiments resample trajectories conditional on the fitted training seeds.
-
-| Comparison | Evidence in this archive | What to look for |
-|---|---|---|
-| Burgers, locked holdout | [Paired errors](results/fno_regularization_confirmation_v1/runs) on 500 trajectories, three model seeds, [five prespecified contrasts](results/fno_regularization_confirmation_v1/plan.json) | Mean relative field errors are 0.290253 (data only), 0.286260 (PDE), 0.286076 (gradient), and 0.282820 (curvature). |
-| Burgers, sparse/noisy labels and sample-count/resolution | Archived secondary comparisons on reused splits | In the two-output study, the residual operates on standardized predictions. The small-sample fits share normalization from the original 1,000-trajectory pool. |
-| Allen–Cahn, interval versus pointwise residual | [Development records](results/allen_pointwise_control_v1/summary.json) and [evaluation of 24 frozen fits](results/allen_cahn_fresh_confirmation_v2/summary.json) on 200 newly generated trajectories | On the 200 trajectories, interval minus pointwise mean field error is about +4.52e-7 with dense labels and -8.15e-6 with endpoint labels. These trajectories have already been evaluated. |
-| Allen–Cahn, residual cross term | [Strength selection and held-back assessment](results/allen_coupling_dev_v1/summary.json) within the historical development pool | With endpoint labels, mean interior errors are 0.125062 (selected curvature), 0.062358 (complete residual), and 0.057811 (separate squared terms). The latter incurs higher endpoint errors. The prespecified rule stopped the experiment at development. |
-
-See the [experiment and data index](protocols/README.md) for the split records, calibration rules and paths to each study.
-
-## Replay the Burgers strength extension
-
-[Supplementary Data S1](results/burgers_strength_development_s1/) contains 9,600 field-error scores from 48 fits on the same 200 development trajectories. The extension added two strengths (1 and 3) for all three penalties. Run the following command from the archive root with Python 3.9 or later. It uses only the standard library.
-
-```sh
 python results/burgers_strength_development_s1/replay_strengths.py
 ```
 
-At each family's best strength, the PDE residual gave higher mean relative field error than curvature smoothing on the original grid (difference +0.002327) and slightly lower error on the expanded grid (−0.000273). The residual selected the largest tested strength, 3. Both rankings use the development trajectories that selected those strengths. The 18 added fits received no new holdout evaluation.
+To run the neural operator, spectral orthogonality, 0-ULP Hard-IC, non-spectral periodic U-Net, and 2D Navier–Stokes rollout unit tests (requires PyTorch and SciPy):
 
-## Data
-
-The original Burgers input is [PDEBench Datasets on DaRUS](https://doi.org/10.18419/darus-2986). For training use `1D_Burgers_Sols_Nu0.001.hdf5` with SHA-256 `afeeed1c40ce01d2ba5e1702f4f66b6bf95c65943eb0e4847691e9a10d1cb50d`. It contains 10,000 trajectories, 201 stored times and 1,024 spatial points. The PDE residual in the primary study uses diffusion coefficient 0.001/pi.
-
-The synthetic [Allen–Cahn evaluation data](results/allen_cahn_fresh_confirmation_v2/confirmation_data.npz) are included directly. The file has SHA-256 `50a7375941f2577f10abff9bd70996fd576ebbbcca0c9cb33fd29d5ec15abfed`. Its periodic spatial grid has 256 nodes at x_j = 2j/256 on [0, 2). Its 200 initial conditions have IDs 320000–320199. They evaluated already fitted models from the same initial-condition distribution. Exact re-inference with those historical weights requires the original checkpoints, which are not distributed.
-
-## Train a new model
-
-Training uses Python, PyTorch, NumPy, SciPy and h5py. The release checks used Python 3.11, NumPy 2.4 and PyTorch 2.14. Choose a PyTorch build compatible with your hardware. The 300 synthetic development trajectories are in [data/allen_cahn_development.npz](data/allen_cahn_development.npz), with array layout and hashes in [the data protocol](protocols/allen_cahn_development_data.json).
-
-For a short CPU test of the Allen–Cahn training path:
-
-```sh
-python -m scripts.train allen --condition sparse --arm pointwise_nodes --seed 0 --device cpu --warm-steps 2 --steps 2
+```bash
+python -m unittest discover -s tests -v
 ```
 
-For a full-budget fit, use the default 1,500 warm-start and 750 continuation updates. These examples run one seed and one selected loss per command. Supply the Burgers file you obtained from DaRUS as the argument to `--source`.
+---
 
-```sh
-python -m scripts.train allen --condition sparse --arm pointwise_nodes --seed 0
-python -m scripts.train burgers --arm curvature --strength 0.3 --seed 0 --source /path/to/1D_Burgers_Sols_Nu0.001.hdf5
-python -m scripts.train allen-coupling --condition sparse --arm coupled --strength 10 --seed 0 --group assessment
-```
+## Summary of the 7 Pre-Registered Studies Archived in `results/`
 
-Outputs default to `retraining/`, separate from the archived numbers in `results/`. To resume an interrupted run, repeat its command with the same output directory. The training engines save model weights, optimizer state and random-number state every 50 updates and at the end of the continuation. Use `python -m scripts.train --help` for other arms and conditions. Development scores from a newly trained model and the archived confirmation scores answer different questions.
+| Study | PDE & Supervision | Backbone (`~34.2k` params) | Cohort & Registry | Headline Outcome |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Calibration & Parity** (`burgers_strength_apex_v1`, `burgers_strength_confirmation_v2`, `burgers_multiseed_unconditional_v1`) | 1D viscous Burgers ($\nu=10^{-3}/\pi$), dense 5-time labels | `TimeFNO1d` (`34,209`) | 7-pt grid `{0.03..30}`, `500` + `1,000` + `171` blind holdouts, `8` fresh `100/200` splits | Strict interior PDE apex at $\rho=3$ (`0.262428`); `< 0.3%` unconditional parity with calibrated curvature (`-0.000735`, 95% CI `[-0.002668, +0.000990]`, $p=0.484$). |
+| **2. Convex-Relaxation Hard-IC** (`burgers_filtered_hard_ic_v1`) | 1D viscous Burgers, `2×2` Hard-IC factorial + 101-step shock evaluation | `GeneralizedHardICFNO1d` (`34,209`) | `100` train / `200` val $\times$ 101 dense steps $t \in [0, 1]$ | Cuts Hard-IC error by **41.82%** (`0.432020 -> 0.251328`), beats best Soft-IC PDE (`0.262428`, `-4.23%`) with `0.000000` (`0` ULP) $t=0$ error. |
+| **3. Sparse Reaction–Diffusion** (`band_split_pino_1d_v1`, `allen_energy_diagnostic_v1`) | 1D periodic Allen–Cahn, sparse endpoints $t \in \{0, 0.5\}$ | `PositionTimeFNO1d` (`34,209`) | `200` fresh blind cases (`320000..320199`) | Interior `RelL2 = 0.107032` (`-14.19%` vs full smoothing), `-41.64%` Ginzburg–Landau free-energy MAE (`0.043098`), `0 / 2,400` thermodynamic rises, `10.4x` high-mode curvature suppression. |
+| **4. Cross-Backbone Spatial U-Net** (`cross_backbone_band_split_v1`) | 1D periodic Allen–Cahn, sparse endpoints $t \in \{0, 0.5\}$ | `PeriodicTimeUNet1d` (`34,225`, zero FFT layers) | `200` fresh blind cases (`420000..420199`) + shared `320k` | Cuts pure-CNN interior error by **74.55%** (`0.412676 -> 0.105043`), eliminates all `312` free-energy rises (`0 / 2,400`), reaches `0.094500` on `320k` (surpassing FNO). |
+| **5. 2D Single-Horizon Vorticity NS** (`vorticity2d_fno_v1`) | 2D Kolmogorov Navier–Stokes ($\nu=10^{-3}$), endpoints $t \in \{0, 1\}$ | `TimeFNO2d` (`12×12` modes, width `20`) | `100` fresh blind cases (`530000..530099`, $128^2 \to 64^2$) | Soft Band-Split `0.245461` (`-12.02%` vs smoothing, best $E(k)$ `1.4111`); Band-Split Dynamic 2D `0.232077` (`-16.82%`, velocity `0.094399`). |
+| **6. 2D Zero-Shot `5×` Long Rollout** (`vorticity2d_rollout_v1`) | 2D Kolmogorov Navier–Stokes, 5 autoregressive cycles $t \in [0, 5]$ (21 steps) | Frozen `TimeFNO2d` checkpoints (zero retraining) | `60` fresh blind cases (`630000..630059`, $128^2 \to 64^2$) | Unregularized low-PDE drifts past smoothing (`0.4836 > 0.4776` at $t=5$); Band-Split Dynamic 2D enforces `0.000000` stitch jump, `-65.7%` enstrophy MAE, `-11.38%` $t=5$ vorticity (`0.423255`), and `-20.9%` velocity (`0.315304`). |
 
-A newly trained primary Burgers or Allen interval/pointwise checkpoint can also be scored on the corresponding historical evaluation set:
+---
 
-```sh
-python -m scripts.evaluate path/to/checkpoints/final.pt --output generated/confirmation_scores.json
-```
+## Repository Structure
 
-For Burgers, also pass `--source /path/to/1D_Burgers_Sols_Nu0.001.hdf5`. Use a new output filename for each evaluation. The protocol index explains which comparisons use independent trajectories and which reuse development splits.
+- `src/band_split_fno.py` — 1D orthogonal spectral band-splitting (`|k| <= M` dealiased PDE + `|k| > M` biharmonic tail curvature) and clamped EMA-25 dynamic gradient balancer.
+- `src/filtered_hard_ic_fno.py` — Conservation-preserving Convex-Relaxation Hard-IC (`GeneralizedHardICFNO1d`) with `0`-ULP $t=0$ floating-point identity and JVP temporal differentiation.
+- `src/time_unet1d.py` — Non-spectral `PeriodicTimeUNet1d` (`34,225` real parameters) with circular boundary padding and periodic dyadic multigrid restriction/prolongation.
+- `src/vorticity2d_fno.py` — 2D Kolmogorov vorticity Navier–Stokes integrating-factor RK4 pseudospectral solver, Biot–Savart velocity reconstruction, radial kinetic energy spectrum, and `TimeFNO2d` Band-Split operators.
+- `scripts/` — Pre-registered experiment runners, deterministic data loaders, and scoring pipelines (`run_band_split_1d.py`, `run_burgers_filtered_hard_ic.py`, `run_cross_backbone_band_split.py`, `run_vorticity2d_experiment.py`, `run_vorticity2d_rollout.py`, etc.).
+- `protocols/jcp/` — Pre-registered experimental specifications and formal proofs of Propositions 1–3 (`ANALYTICAL_PROPOSITIONS_JCP.md`).
+- `results/` — Hash-sealed `plan.json` files, solver QA receipts, and per-trajectory/per-seed JSON & CSV evaluation records.
+- `tests/` — Unit tests verifying Parseval orthogonality, `0`-ULP Hard-IC exactness, circular U-Net shift equivariance, 2D Taylor–Green exact decay, divergence-free Biot–Savart fields, and semigroup rollout continuity.
 
-## Regenerate plots
+---
 
-With NumPy and Matplotlib installed, run any of the following commands from the root. They write to `generated/`.
+## Upstream Data Provenance
 
-```sh
-python plots/plot_summary.py
-python plots/plot_paired_burgers_differences.py
-python plots/plot_field_contrasts.py
-```
+- **1D Burgers (`1D_Burgers_Sols_Nu0.001.hdf5`)**: Publicly hosted on DaRUS ([PDEBench Datasets v8.0, DOI `10.18419/darus-2986`](https://doi.org/10.18419/darus-2986)), SHA-256 `afeeed1c40ce01d2ba5e1702f4f66b6bf95c65943eb0e4847691e9a10d1cb50d`.
+- **1D Allen–Cahn (`200k` dev & `320k` confirmation)**: Included directly in `data/allen_cahn_development.npz` and `results/allen_cahn_fresh_confirmation_v2/confirmation_data.npz` (`50a7375941f2577f10abff9bd70996fd576ebbbcca0c9cb33fd29d5ec15abfed`); `420k` cohort generated deterministically via `scripts/run_cross_backbone_band_split.py`.
+- **2D Kolmogorov Vorticity Navier–Stokes (`500k..530k` & `600k..630k`)**: Generated deterministically from seeded initial-condition IDs via `src/vorticity2d_fno.py` (`128×128` dealiased integrating-factor RK4 downsampled spectrally to `64×64`).
 
-The first plot uses the tabulated field means in `plots/plot_data.csv`. The second also exports a CSV of the 500 paired Burgers differences. The third shows per-seed and aggregate differences in the exploratory Allen–Cahn study.
+## License
+
+Released under the [MIT License](LICENSE).

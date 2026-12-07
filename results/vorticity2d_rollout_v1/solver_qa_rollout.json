@@ -1,0 +1,13 @@
+{
+  "qa_ids": [
+    600000,
+    600001,
+    600002,
+    600003
+  ],
+  "horizon_t_max": 5.0,
+  "snapshots": 21,
+  "max_relative_time_refinement_128": 3.644070330244644e-11,
+  "max_relative_space_64_vs_128": 1.7212555081415277e-06,
+  "status": "passed"
+}

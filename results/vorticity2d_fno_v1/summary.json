@@ -1,0 +1,203 @@
+{
+  "plan_sha256": "ac4196e695ed4717598a18fe7f51de2a335665defca21b0d090041f831ca16b1",
+  "solver_qa": {
+    "qa_ids": [
+      500000,
+      500001,
+      500002,
+      500003,
+      500004,
+      500005,
+      500006,
+      500007
+    ],
+    "max_relative_time_refinement_128": 4.916241606077139e-11,
+    "max_relative_space_64_vs_128": 3.976879562389957e-06,
+    "status": "passed"
+  },
+  "data_sha256": {
+    "train": "74d6984ab6f3e987abb84e0b91ebd2b08fa850a0edbc7a210302613f3d701b59",
+    "val": "7026d15237516264d43349310ca142c0a93f08223120ee93e7390e930fec0971",
+    "test": "7833a960c307e9b0c22d883e2a44e6a9209d4905fc3bad39b88f6185c7558ada"
+  },
+  "confirmation_trajectories": 100,
+  "arms": {
+    "soft_data_only": {
+      "interior_vorticity_rel_l2": 0.31085782117587096,
+      "interior_velocity_rel_l2": 0.15139903131584231,
+      "interior_gradient_rel_l2": 0.6277653478261346,
+      "spectrum_log10_mae_k1_24": 1.681448272648802,
+      "spectrum_log10_mae_high_k9_24": 2.4292378176550566,
+      "enstrophy_mae_5times": 0.05245118292417256,
+      "enstrophy_mae_interior": 0.08123885478112368,
+      "initial_t0_rel_l2": 0.09449240555490017,
+      "final_t1_rel_l2": 0.25732158786981346,
+      "per_seed_vorticity": [
+        0.3228066925444424,
+        0.3028766024818965,
+        0.30689016850127404
+      ]
+    },
+    "soft_curv_full": {
+      "interior_vorticity_rel_l2": 0.2790055877509941,
+      "interior_velocity_rel_l2": 0.1328360924049253,
+      "interior_gradient_rel_l2": 0.5619065307866206,
+      "spectrum_log10_mae_k1_24": 1.5642492224124471,
+      "spectrum_log10_mae_high_k9_24": 2.280886629857527,
+      "enstrophy_mae_5times": 0.033754794169152544,
+      "enstrophy_mae_interior": 0.04924370038727036,
+      "initial_t0_rel_l2": 0.0964358220421117,
+      "final_t1_rel_l2": 0.2550023908030921,
+      "per_seed_vorticity": [
+        0.30124488084334655,
+        0.2633788228423772,
+        0.2723930595672585
+      ]
+    },
+    "soft_pde_low": {
+      "interior_vorticity_rel_l2": 0.27247785382911155,
+      "interior_velocity_rel_l2": 0.12367171879212598,
+      "interior_gradient_rel_l2": 0.5648417960479587,
+      "spectrum_log10_mae_k1_24": 1.6199237575413434,
+      "spectrum_log10_mae_high_k9_24": 2.3628831223822218,
+      "enstrophy_mae_5times": 0.030928920042939272,
+      "enstrophy_mae_interior": 0.04467615273121453,
+      "initial_t0_rel_l2": 0.09830590844678698,
+      "final_t1_rel_l2": 0.25524897210361513,
+      "per_seed_vorticity": [
+        0.2959723682105567,
+        0.2588289392217128,
+        0.26263225405506513
+      ]
+    },
+    "soft_band_split_2d": {
+      "interior_vorticity_rel_l2": 0.24546104303882563,
+      "interior_velocity_rel_l2": 0.10867037170617204,
+      "interior_gradient_rel_l2": 0.5085350851090945,
+      "spectrum_log10_mae_k1_24": 1.411106043832118,
+      "spectrum_log10_mae_high_k9_24": 2.067866162530016,
+      "enstrophy_mae_5times": 0.01899937097640676,
+      "enstrophy_mae_interior": 0.02312667638660255,
+      "initial_t0_rel_l2": 0.09939303232782183,
+      "final_t1_rel_l2": 0.2505838174708264,
+      "per_seed_vorticity": [
+        0.2630301601149968,
+        0.2345160314906324,
+        0.23883693751084767
+      ]
+    },
+    "hard_ic_data_only": {
+      "interior_vorticity_rel_l2": 0.2446979224498346,
+      "interior_velocity_rel_l2": 0.09598834406199762,
+      "interior_gradient_rel_l2": 0.5623253352006375,
+      "spectrum_log10_mae_k1_24": 1.6898816126447194,
+      "spectrum_log10_mae_high_k9_24": 2.463454913040603,
+      "enstrophy_mae_5times": 0.0210242502440854,
+      "enstrophy_mae_interior": 0.02916176556570162,
+      "initial_t0_rel_l2": 0.0,
+      "final_t1_rel_l2": 0.31850652966917825,
+      "per_seed_vorticity": [
+        0.24989355637056476,
+        0.24210730517354975,
+        0.24209290580538928
+      ]
+    },
+    "band_split_dynamic_2d": {
+      "interior_vorticity_rel_l2": 0.23207725065831816,
+      "interior_velocity_rel_l2": 0.09439873603257992,
+      "interior_gradient_rel_l2": 0.5274666348863345,
+      "spectrum_log10_mae_k1_24": 1.6809410040517767,
+      "spectrum_log10_mae_high_k9_24": 2.4526422208789387,
+      "enstrophy_mae_5times": 0.024951198328124036,
+      "enstrophy_mae_interior": 0.035735663844767986,
+      "initial_t0_rel_l2": 0.0,
+      "final_t1_rel_l2": 0.31315104017300704,
+      "per_seed_vorticity": [
+        0.24199434998398486,
+        0.23034817675369038,
+        0.2238892252372792
+      ]
+    }
+  },
+  "contrasts": {
+    "soft_pde_low_minus_soft_curv_full": {
+      "vorticity_difference": -0.006527733921882514,
+      "vorticity_relative_gain": 0.02339642719882859,
+      "vorticity_ci95": [
+        -0.006797219788693317,
+        -0.0062647361803602215
+      ],
+      "high_spectrum_log10_difference": 0.08199649252469485,
+      "high_spectrum_ci95": [
+        0.08110469450315362,
+        0.08292555852760053
+      ]
+    },
+    "soft_band_split_minus_soft_curv_full": {
+      "vorticity_difference": -0.03354454471216847,
+      "vorticity_relative_gain": 0.12022893513554357,
+      "vorticity_ci95": [
+        -0.03415478244969748,
+        -0.032957081732232524
+      ],
+      "high_spectrum_log10_difference": -0.21302046732751145,
+      "high_spectrum_ci95": [
+        -0.21471952324609536,
+        -0.21129880233743303
+      ]
+    },
+    "soft_band_split_minus_soft_pde_low": {
+      "vorticity_difference": -0.027016810790285953,
+      "vorticity_relative_gain": 0.09915231792463376,
+      "vorticity_ci95": [
+        -0.027476393717261172,
+        -0.026568814826344263
+      ],
+      "high_spectrum_log10_difference": -0.29501695985220633,
+      "high_spectrum_ci95": [
+        -0.29736050284971416,
+        -0.29258046568968965
+      ]
+    },
+    "band_split_minus_soft_curv_full": {
+      "vorticity_difference": -0.04692833709267594,
+      "vorticity_relative_gain": 0.16819855641944484,
+      "vorticity_ci95": [
+        -0.04893636904749606,
+        -0.04489824797730637
+      ],
+      "high_spectrum_log10_difference": 0.17175559102141164,
+      "high_spectrum_ci95": [
+        0.16226541549529017,
+        0.1813641457585135
+      ]
+    },
+    "band_split_minus_soft_pde_low": {
+      "vorticity_difference": -0.04040060317079342,
+      "vorticity_relative_gain": 0.1482711442528142,
+      "vorticity_ci95": [
+        -0.042366294738491864,
+        -0.038461768645220794
+      ],
+      "high_spectrum_log10_difference": 0.0897590984967168,
+      "high_spectrum_ci95": [
+        0.07999677813287284,
+        0.09914106679562142
+      ]
+    },
+    "band_split_minus_hard_ic_data_only": {
+      "vorticity_difference": -0.012620671791516458,
+      "vorticity_relative_gain": 0.05157653839134583,
+      "vorticity_ci95": [
+        -0.013064002384391772,
+        -0.012168087364011525
+      ],
+      "high_spectrum_log10_difference": -0.010812692161664125,
+      "high_spectrum_ci95": [
+        -0.012130257162539541,
+        -0.009504074100202304
+      ]
+    }
+  },
+  "confirmation_consumed": true
+}

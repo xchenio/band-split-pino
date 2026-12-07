@@ -1,0 +1,60 @@
+{
+  "identity": {
+    "config": {
+      "width": 16,
+      "modes": 16,
+      "layers": 4,
+      "batch_size": 16,
+      "weight_decay": 0.0001,
+      "eval_every": 250,
+      "checkpoint_every": 50,
+      "lr_min": 1e-05,
+      "pde": "burgers",
+      "position": "linear",
+      "length": 1.0,
+      "diffusion": 0.0003183098861837907,
+      "reaction": 0.0,
+      "resolved_max_mode": 16,
+      "time_lower": 0.1,
+      "time_upper": 1.0,
+      "tau": 1.0,
+      "observed_columns": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "evaluation_columns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": 1,
+      "steps": 750,
+      "lr": 0.0003,
+      "arm": "hard_ic_none",
+      "active_terms": {},
+      "ema_every": 0
+    },
+    "context": {
+      "plan": "307668d76e10fee755883e2b46d55752f1390118f31df293920a5917bc57fc36",
+      "task": "burgers",
+      "meta": {
+        "plan": "2a11d399dc54c2beca63d692b417d5b2fdeee088b282aa7a567391baa1c5df3f",
+        "data_sha256": "43d838bb40737afb1431f8188f56701ae9ba2af84bd258f237d81f57f655d25b"
+      }
+    },
+    "warm_sha256": "92b252beb90a40329e8e091e7d6a1eb886af15d98a0b27f58a1181571ab9742f",
+    "environment": {
+      "python": "3.11.16",
+      "torch": "2.14.0+cu130",
+      "numpy": "2.4.6",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cuda": "13.0"
+    }
+  },
+  "status": "completed"
+}

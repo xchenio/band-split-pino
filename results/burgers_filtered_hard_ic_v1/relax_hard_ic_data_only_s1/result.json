@@ -1,0 +1,220 @@
+{
+  "identity": {
+    "config": {
+      "width": 16,
+      "modes": 16,
+      "layers": 4,
+      "batch_size": 16,
+      "weight_decay": 0.0001,
+      "lr_min": 1e-05,
+      "eval_every": 250,
+      "checkpoint_every": 50,
+      "pde": "burgers",
+      "length": 1.0,
+      "diffusion": 0.0003183098861837907,
+      "reaction": 0.0,
+      "resolved_max_mode": 16,
+      "time_lower": 0.1,
+      "time_upper": 1.0,
+      "observed_columns": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "evaluation_columns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": 1,
+      "arm": "relax_hard_ic_data_only",
+      "ansatz_kind": "convex_relax_hard",
+      "tau": 0.05,
+      "active_terms": {},
+      "ema_every": 0,
+      "steps": 750,
+      "lr": 0.0003
+    },
+    "context": {
+      "plan": "41970499952e77e01e0c63eb09805c6f714a4daf2b81bcf5292554423bdfee82",
+      "meta": {
+        "plan": "2a11d399dc54c2beca63d692b417d5b2fdeee088b282aa7a567391baa1c5df3f",
+        "data_sha256": "43d838bb40737afb1431f8188f56701ae9ba2af84bd258f237d81f57f655d25b"
+      },
+      "warm": "warm_convex_relax_hard"
+    },
+    "warm_sha256": "08f64c98c6d6f7e2ae9c2760dac908c38dd2d63f013c18ddcc18727cc893ce34",
+    "environment": {
+      "python": "3.11.16",
+      "torch": "2.14.0+cu130",
+      "numpy": "2.4.6",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cuda": "13.0"
+    }
+  },
+  "history": [
+    {
+      "step": 0,
+      "metrics": {
+        "train": {
+          "primary": 0.17584425012263277,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.13945094967060492,
+            0.17394370298845055,
+            0.19696027183587428,
+            0.19302207599560137
+          ]
+        },
+        "val": {
+          "primary": 0.27169567615722173,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.20460558974258816,
+            0.27604481640048495,
+            0.30632820169547004,
+            0.2998040967903439
+          ]
+        }
+      },
+      "current_multipliers": {}
+    },
+    {
+      "step": 250,
+      "metrics": {
+        "train": {
+          "primary": 0.1656173254927168,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.13006650524691327,
+            0.16294975356097224,
+            0.18576137903946818,
+            0.18369166412351337
+          ]
+        },
+        "val": {
+          "primary": 0.2705295688328783,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.19992919018324365,
+            0.27441419426817887,
+            0.30527626006356895,
+            0.30249863081652206
+          ]
+        }
+      },
+      "current_multipliers": {}
+    },
+    {
+      "step": 500,
+      "metrics": {
+        "train": {
+          "primary": 0.15974951849246188,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.12469671912034283,
+            0.15720340993559787,
+            0.1792541644378967,
+            0.1778437804760102
+          ]
+        },
+        "val": {
+          "primary": 0.26914612704225976,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.19790214905238548,
+            0.27273089049054056,
+            0.30307798528907326,
+            0.30287348333703956
+          ]
+        }
+      },
+      "current_multipliers": {}
+    },
+    {
+      "step": 750,
+      "metrics": {
+        "train": {
+          "primary": 0.15830135234874074,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.12304887329031983,
+            0.15593119275818057,
+            0.17782966639292724,
+            0.17639567695353553
+          ]
+        },
+        "val": {
+          "primary": 0.26893502339510983,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.19810577670349955,
+            0.2728546523336846,
+            0.30268424441837466,
+            0.30209542012488055
+          ]
+        }
+      },
+      "current_multipliers": {}
+    }
+  ],
+  "metrics": {
+    "train": {
+      "primary": 0.15830135234874074,
+      "initial": 0.0,
+      "by_time": [
+        0.0,
+        0.12304887329031983,
+        0.15593119275818057,
+        0.17782966639292724,
+        0.17639567695353553
+      ]
+    },
+    "val": {
+      "primary": 0.26893502339510983,
+      "initial": 0.0,
+      "by_time": [
+        0.0,
+        0.19810577670349955,
+        0.2728546523336846,
+        0.30268424441837466,
+        0.30209542012488055
+      ]
+    }
+  },
+  "seconds": 7.714714999936405,
+  "initial": "72fccb9ce9f7044f6c726c70fb0c42e274c4b516f989b27a506bb70268052bff",
+  "batch_hash": "c2f148859b68b3d4b894d470df56b671afa8688f31731bf80de9c64e9ec62596",
+  "collocation_hash": "bd2eb5dae4e58c4ca6a597c4414e425be7a0e0da4aebef237dd7272e35c09ff0",
+  "calibration": {
+    "data_gradient_norm": 0.021334998309612274,
+    "penalty_gradient_norms": {
+      "pde_low": 304.238525390625,
+      "curv_low": 763814.5,
+      "curv_tail": 17159478.0,
+      "curv_full": 17493904.0
+    },
+    "unit_weights": {
+      "pde_low": 7.0125893103838e-05,
+      "curv_low": 2.7932172418319205e-08,
+      "curv_tail": 1.2433360915531506e-09,
+      "curv_full": 1.2195675882074278e-09
+    }
+  },
+  "final_multipliers": {},
+  "parameters_real": 34209,
+  "final_sha256": "b2be4623d61e56569a4206ca4cb620994a12441af005e8ad4fff2d4b26362058",
+  "git_commit": "52fee0cb93ded2db944d924824e02afad46bac14"
+}

@@ -1,0 +1,238 @@
+{
+  "identity": {
+    "config": {
+      "width": 16,
+      "modes": 16,
+      "layers": 4,
+      "batch_size": 16,
+      "weight_decay": 0.0001,
+      "eval_every": 250,
+      "checkpoint_every": 50,
+      "lr_min": 1e-05,
+      "pde": "burgers",
+      "position": "linear",
+      "length": 1.0,
+      "diffusion": 0.0003183098861837907,
+      "reaction": 0.0,
+      "resolved_max_mode": 16,
+      "time_lower": 0.1,
+      "time_upper": 1.0,
+      "tau": 1.0,
+      "observed_columns": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "evaluation_columns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": 1,
+      "steps": 750,
+      "lr": 0.0003,
+      "arm": "band_split_dynamic",
+      "active_terms": {
+        "pde_low": 3.0,
+        "curv_tail": 0.3
+      },
+      "ema_every": 25
+    },
+    "context": {
+      "plan": "307668d76e10fee755883e2b46d55752f1390118f31df293920a5917bc57fc36",
+      "task": "burgers",
+      "meta": {
+        "plan": "2a11d399dc54c2beca63d692b417d5b2fdeee088b282aa7a567391baa1c5df3f",
+        "data_sha256": "43d838bb40737afb1431f8188f56701ae9ba2af84bd258f237d81f57f655d25b"
+      }
+    },
+    "warm_sha256": "92b252beb90a40329e8e091e7d6a1eb886af15d98a0b27f58a1181571ab9742f",
+    "environment": {
+      "python": "3.11.16",
+      "torch": "2.14.0+cu130",
+      "numpy": "2.4.6",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cuda": "13.0"
+    }
+  },
+  "history": [
+    {
+      "step": 0,
+      "metrics": {
+        "train": {
+          "primary": 0.3882591878389649,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.40174156836743913,
+            0.408730893982572,
+            0.38058776059229926,
+            0.3619765284135492
+          ]
+        },
+        "val": {
+          "primary": 0.4543599310257737,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.4178519997500924,
+            0.47366240690933703,
+            0.4896259466425679,
+            0.43629937080109715
+          ]
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.0027201505228448847,
+        "curv_tail": 8.059335185025648e-09
+      }
+    },
+    {
+      "step": 250,
+      "metrics": {
+        "train": {
+          "primary": 0.4019053898062362,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.4276505608646348,
+            0.41619442338883517,
+            0.3923222880568854,
+            0.37145428691458926
+          ]
+        },
+        "val": {
+          "primary": 0.44368466419122493,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.43643187849512743,
+            0.46702490709889927,
+            0.45796862020460927,
+            0.4133132509662636
+          ]
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.007007986793911215,
+        "curv_tail": 2.1789726963768097e-08
+      }
+    },
+    {
+      "step": 500,
+      "metrics": {
+        "train": {
+          "primary": 0.39903816727845326,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.42562460588356077,
+            0.415488006553416,
+            0.3897721556707539,
+            0.36526790100608225
+          ]
+        },
+        "val": {
+          "primary": 0.43849665840730057,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.4347186621167352,
+            0.4650629489664971,
+            0.45290288047114563,
+            0.401302142074824
+          ]
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.007107243388078718,
+        "curv_tail": 2.9437677717817914e-08
+      }
+    },
+    {
+      "step": 750,
+      "metrics": {
+        "train": {
+          "primary": 0.3985166882670661,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.4250635339517882,
+            0.4156103174132357,
+            0.3897076954493371,
+            0.3636852062539031
+          ]
+        },
+        "val": {
+          "primary": 0.4380864769750838,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.4344865126124075,
+            0.4648206872739372,
+            0.4521325133465408,
+            0.4009061946674497
+          ]
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.00984519987004207,
+        "curv_tail": 3.167077988287188e-08
+      }
+    }
+  ],
+  "metrics": {
+    "train": {
+      "primary": 0.3985166882670661,
+      "initial": 0.0,
+      "by_time": [
+        0.0,
+        0.4250635339517882,
+        0.4156103174132357,
+        0.3897076954493371,
+        0.3636852062539031
+      ]
+    },
+    "val": {
+      "primary": 0.4380864769750838,
+      "initial": 0.0,
+      "by_time": [
+        0.0,
+        0.4344865126124075,
+        0.4648206872739372,
+        0.4521325133465408,
+        0.4009061946674497
+      ]
+    }
+  },
+  "seconds": 28.427364600051078,
+  "initial": "50ef6aba75b6f7a6ea063a817aaa86f273a86437ca00f64a9e8a5619e502f365",
+  "batch_hash": "9e1189796d934ea01a9f3f4518b94642c2c63bd0462a719d8336572a766fc28e",
+  "collocation_hash": "f3e2e449db2246f3ad373a21211c0a54315d07312bc5e78b1358e2aa7a493320",
+  "calibration": {
+    "data_gradient_norm": 0.06672351807355881,
+    "penalty_gradient_norms": {
+      "pde_low": 73.58804321289062,
+      "curv_low": 479439.1875,
+      "curv_tail": 2483710.5,
+      "curv_full": 2826816.75
+    },
+    "unit_weights": {
+      "pde_low": 0.000906716840948295,
+      "curv_low": 1.3916992981212828e-07,
+      "curv_tail": 2.6864450616752157e-08,
+      "curv_full": 2.3603764932254208e-08
+    }
+  },
+  "final_multipliers": {
+    "pde_low": 0.00984519987004207,
+    "curv_tail": 3.167077988287188e-08
+  },
+  "parameters_real": 34209,
+  "final_sha256": "05e8914630b8920bf04d045b0f7e5c00e1c49b0fc8ea088166bbde2b78a27bbc",
+  "git_commit": "842ce410e2a205806d8d6071d66440b6d764bbc3"
+}

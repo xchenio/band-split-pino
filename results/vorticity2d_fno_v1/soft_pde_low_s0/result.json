@@ -1,0 +1,141 @@
+{
+  "identity": {
+    "config": {
+      "nx": 64,
+      "width": 20,
+      "modes": 8,
+      "layers": 4,
+      "resolved_max_mode": 8,
+      "diffusion": 0.001,
+      "forcing_amplitude": 0.1,
+      "length": 1.0,
+      "time_upper": 1.0,
+      "tau": 1.0,
+      "batch_size": 12,
+      "weight_decay": 0.0001,
+      "lr_min": 1e-05,
+      "eval_every": 250,
+      "checkpoint_every": 50,
+      "observed_columns": [
+        0,
+        4
+      ],
+      "evaluation_columns": [
+        1,
+        2,
+        3
+      ],
+      "seed": 0,
+      "arm": "soft_pde_low",
+      "hard_ic": false,
+      "active_terms": {
+        "pde_low": 1.0
+      },
+      "ema_every": 0,
+      "steps": 500,
+      "lr": 0.0003
+    },
+    "context": {
+      "plan": "9da4c306bec4b187f1a18da52e5d0963cd605a70694cb1d6164ac9d279387f21",
+      "data": {
+        "train": "74d6984ab6f3e987abb84e0b91ebd2b08fa850a0edbc7a210302613f3d701b59",
+        "val": "7026d15237516264d43349310ca142c0a93f08223120ee93e7390e930fec0971"
+      },
+      "warm_tag": "warm_soft"
+    },
+    "warm_sha256": "09567ec6876a2de537ba3b93dcc4f5b8d90c7b1ba460e96340efbc655f9604c9",
+    "environment": {
+      "python": "3.11.16",
+      "torch": "2.14.0+cu130",
+      "numpy": "2.4.6",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cuda": "13.0"
+    }
+  },
+  "history": [
+    {
+      "step": 0,
+      "metrics": {
+        "train": {
+          "primary": 0.279725203056256,
+          "initial": 0.07498743638584097
+        },
+        "val": {
+          "primary": 0.32629405453353516,
+          "initial": 0.09819583093383855
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.0006434005646634522
+      }
+    },
+    {
+      "step": 250,
+      "metrics": {
+        "train": {
+          "primary": 0.26131835051086116,
+          "initial": 0.06864919627487846
+        },
+        "val": {
+          "primary": 0.31102585681115713,
+          "initial": 0.0959015936998376
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.0006434005646634522
+      }
+    },
+    {
+      "step": 500,
+      "metrics": {
+        "train": {
+          "primary": 0.25927413924969134,
+          "initial": 0.06676019270635186
+        },
+        "val": {
+          "primary": 0.3092820247884347,
+          "initial": 0.09498012632692801
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.0006434005646634522
+      }
+    }
+  ],
+  "metrics": {
+    "train": {
+      "primary": 0.25927413924969134,
+      "initial": 0.06676019270635186
+    },
+    "val": {
+      "primary": 0.3092820247884347,
+      "initial": 0.09498012632692801
+    }
+  },
+  "seconds": 30.4811447000684,
+  "initial": "f210602543d5608c07e109c3ee81f73ef77184aa4a4aae6bdf3fd7363b439f77",
+  "batch_hash": "2e1f6083d951ba7f9fac03a90e4cc47f3a8ad6ae45501b4933cf531e89c3f20a",
+  "collocation_hash": "52371ec792988cca130fdfe4637483973482b51a0dfe11f682fc4a7b0939d5b1",
+  "calibration": {
+    "data_gradient_norm": 0.007647731341421604,
+    "penalty_gradient_norms": {
+      "pde_low": 11.886423110961914,
+      "curv_low": 2525657.25,
+      "curv_tail": 278471.09375,
+      "curv_full": 2786972.75
+    },
+    "unit_weights": {
+      "pde_low": 0.0006434005646634522,
+      "curv_low": 3.0280163080012557e-09,
+      "curv_tail": 2.7463286183259745e-08,
+      "curv_full": 2.744099791223866e-09
+    }
+  },
+  "final_multipliers": {
+    "pde_low": 0.0006434005646634522
+  },
+  "parameters_real": 411861,
+  "final_sha256": "9b91d69079e4e561ed42cb0d25667bdbbc4eb5b32e73328acf3d90b244d5db05",
+  "git_commit": "e970b296aef165595ac1f58e61df3d82788833bf"
+}

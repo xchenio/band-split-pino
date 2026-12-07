@@ -1,0 +1,238 @@
+{
+  "identity": {
+    "config": {
+      "width": 16,
+      "modes": 16,
+      "layers": 4,
+      "batch_size": 16,
+      "weight_decay": 0.0001,
+      "lr_min": 1e-05,
+      "eval_every": 250,
+      "checkpoint_every": 50,
+      "pde": "burgers",
+      "length": 1.0,
+      "diffusion": 0.0003183098861837907,
+      "reaction": 0.0,
+      "resolved_max_mode": 16,
+      "time_lower": 0.1,
+      "time_upper": 1.0,
+      "observed_columns": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "evaluation_columns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": 0,
+      "arm": "naive_hard_ic_band_split",
+      "ansatz_kind": "naive_hard_tanh",
+      "tau": 1.0,
+      "active_terms": {
+        "pde_low": 3.0,
+        "curv_tail": 0.3
+      },
+      "ema_every": 25,
+      "steps": 750,
+      "lr": 0.0003
+    },
+    "context": {
+      "plan": "41970499952e77e01e0c63eb09805c6f714a4daf2b81bcf5292554423bdfee82",
+      "meta": {
+        "plan": "2a11d399dc54c2beca63d692b417d5b2fdeee088b282aa7a567391baa1c5df3f",
+        "data_sha256": "43d838bb40737afb1431f8188f56701ae9ba2af84bd258f237d81f57f655d25b"
+      },
+      "warm": "warm_naive_hard"
+    },
+    "warm_sha256": "4debf83b3ff56c49c8a51e0626b35dd2c2f8d262d16fae12323cf54f01323f47",
+    "environment": {
+      "python": "3.11.16",
+      "torch": "2.14.0+cu130",
+      "numpy": "2.4.6",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cuda": "13.0"
+    }
+  },
+  "history": [
+    {
+      "step": 0,
+      "metrics": {
+        "train": {
+          "primary": 0.3927912469415753,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.4198032128385059,
+            0.4152239145798552,
+            0.38220549339061916,
+            0.35393236695732094
+          ]
+        },
+        "val": {
+          "primary": 0.44707844073476033,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.42933059392616024,
+            0.46351018227793916,
+            0.4715736380434597,
+            0.42389934869148216
+          ]
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.0031926137979497527,
+        "curv_tail": 1.101205699123867e-08
+      }
+    },
+    {
+      "step": 250,
+      "metrics": {
+        "train": {
+          "primary": 0.40926428175640767,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.44253475142057885,
+            0.43072175341613333,
+            0.39206111803415444,
+            0.37173950415476376
+          ]
+        },
+        "val": {
+          "primary": 0.4394206073124755,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.44516521167098716,
+            0.4625439941465753,
+            0.4419157026824508,
+            0.40805752074988866
+          ]
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.009555207808848516,
+        "curv_tail": 3.522779276118066e-08
+      }
+    },
+    {
+      "step": 500,
+      "metrics": {
+        "train": {
+          "primary": 0.4005524180370854,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.4377302780649639,
+            0.4239896224621752,
+            0.38347330334936813,
+            0.3570164682718345
+          ]
+        },
+        "val": {
+          "primary": 0.4346806187960712,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.4431850804491161,
+            0.45742360432621626,
+            0.4381693123770649,
+            0.39994447803188715
+          ]
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.007987589020488173,
+        "curv_tail": 3.64563118796005e-08
+      }
+    },
+    {
+      "step": 750,
+      "metrics": {
+        "train": {
+          "primary": 0.39961101441005553,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.4366691686890885,
+            0.42200716352142825,
+            0.38190932480033324,
+            0.357858400629372
+          ]
+        },
+        "val": {
+          "primary": 0.43422453325661864,
+          "initial": 0.0,
+          "by_time": [
+            0.0,
+            0.44254130382457285,
+            0.45741421224111933,
+            0.43762876617399094,
+            0.39931385078679177
+          ]
+        }
+      },
+      "current_multipliers": {
+        "pde_low": 0.0067491322178111135,
+        "curv_tail": 3.864526515885115e-08
+      }
+    }
+  ],
+  "metrics": {
+    "train": {
+      "primary": 0.39961101441005553,
+      "initial": 0.0,
+      "by_time": [
+        0.0,
+        0.4366691686890885,
+        0.42200716352142825,
+        0.38190932480033324,
+        0.357858400629372
+      ]
+    },
+    "val": {
+      "primary": 0.43422453325661864,
+      "initial": 0.0,
+      "by_time": [
+        0.0,
+        0.44254130382457285,
+        0.45741421224111933,
+        0.43762876617399094,
+        0.39931385078679177
+      ]
+    }
+  },
+  "seconds": 28.787146899703657,
+  "initial": "d40459dbaf728968afa903803e2b7e28147563c5cfc97794c6ddc9d82dbe3001",
+  "batch_hash": "83d775d8455721a2aacac02b2fd3371c1782d74ffb8dbcb9b5c9892ff5440841",
+  "collocation_hash": "e0dbf6517ecaf621000e7fad8919583e8b00bd16f32494e792674c2e1df808d2",
+  "calibration": {
+    "data_gradient_norm": 0.05839086323976517,
+    "penalty_gradient_norms": {
+      "pde_low": 54.868080139160156,
+      "curv_low": 513757.375,
+      "curv_tail": 1590734.5,
+      "curv_full": 2011483.625
+    },
+    "unit_weights": {
+      "pde_low": 0.0010642045993165842,
+      "curv_low": 1.1365454995125893e-07,
+      "curv_tail": 3.670685663746223e-08,
+      "curv_full": 2.90287539575497e-08
+    }
+  },
+  "final_multipliers": {
+    "pde_low": 0.0067491322178111135,
+    "curv_tail": 3.864526515885115e-08
+  },
+  "parameters_real": 34209,
+  "final_sha256": "7e3e2ec2db87791c8a8249164c88f69a096971156a905bd6f032093ada7f4353",
+  "git_commit": "52fee0cb93ded2db944d924824e02afad46bac14"
+}

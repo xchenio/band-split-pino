@@ -1,0 +1,244 @@
+{
+  "version": "vorticity2d_rollout_v1",
+  "mode": "zero_shot_frozen_checkpoint_autoregressive_rollout",
+  "source": {
+    "src/vorticity2d_fno.py": "a55c792ff69d79f20fb85f3efd14205a8bf66c19c91698f6a3696c1cadeca582",
+    "scripts/run_vorticity2d_experiment.py": "3907d58bf1444fd659f2280ca88eeabbe764d4d842f9883ba82aa4be5ade2529",
+    "scripts/run_vorticity2d_rollout.py": "ef7087a3b8fd0142af855d7d919e12c1aab183dae55f08f689546cc87f30c43a",
+    "tests/test_vorticity2d_rollout.py": "af93d4ee4e42e1dc5a9f2ce8ab4515ca05beafe62d63562ddecd9b31d1d94735",
+    "docs/VORTICITY2D_ROLLOUT_V1.md": "32ce8089b24316266d9457fb2108d6349982e8d8644970fcc5315e2056e18b84"
+  },
+  "parent_plan_sha256": "ac4196e695ed4717598a18fe7f51de2a335665defca21b0d090041f831ca16b1",
+  "frozen_checkpoint_sha256": {
+    "soft_data_only": [
+      "957b6e8d213b5f30ab4538ec88cd54bf0754ee6cfffe8f1bb1df24ad083fd21a",
+      "ce61a2b08cf6f01cc7d2a67f98f17ff0f726fafae930916fe19dcf4fb903b514",
+      "b83e2661292b75d2a8cea257c1d1526b344cbcaac8ba2b8b70948fa1dc7c49c7"
+    ],
+    "soft_curv_full": [
+      "9de88b463dcdfc44e6530f2ba44bb51d1cad71da391d6e9d1f079c3b5b69d15b",
+      "212404ff2658040800b5d3e07c1cde4d7dbd454e8a8e8872262da16b1d708712",
+      "a8ebeb6e0ee6826e1f6e640f269c90b7b50d9769495e293d9271678f05a39bf3"
+    ],
+    "soft_pde_low": [
+      "9b91d69079e4e561ed42cb0d25667bdbbc4eb5b32e73328acf3d90b244d5db05",
+      "a435c63c7320a0c398f1f7ffe8bf00540f20cb9384ec351dc26df9dd18ef4f05",
+      "8beb3ae929500609313dd5e3f3d43e4dbb5864fbdd4490a0cc1bdfc43de56009"
+    ],
+    "soft_band_split_2d": [
+      "8410304d617cc4fc3b0f56f9ecf5ba38dfd611cb983b5c2402003452ab7731de",
+      "ad7545f4489df25a8eac6b1e081409c445f52b0573eebc1963691808a55d025d",
+      "d6bb8b99712ad5a20c1208b1fb07355fa142bf67a397dde3fc8a4eedba4a2fa5"
+    ],
+    "hard_ic_data_only": [
+      "f35672ea97186fd888a3c199bb55017153106f21df486b42a0d78bc362a761a3",
+      "761b737ab40974db503615b8e42e45280e6f680188f3d8890e9b2bbea8ff3ef1",
+      "46b51ab0ba3d0353a67b5ed4d97729009539c7b883bb23fc59bbda640b90b392"
+    ],
+    "band_split_dynamic_2d": [
+      "e77d7c7180edf8e3785f70534ba5f3960138a2fcfe3105ac0007a57552bfaf85",
+      "55de4f49b0d90317a03686c682d02c4a1045ceda9fdc59c8c1e8688b0f523756",
+      "6b00012e249a584edb955a3d8871d8ff4ab565203dd89a0411371a887a55e00d"
+    ]
+  },
+  "pde": "vorticity_navier_stokes_2d_kolmogorov",
+  "diffusion": 0.001,
+  "forcing_amplitude": 0.1,
+  "fine_solver_nx": 128,
+  "target_nx": 64,
+  "solver_dt": 0.002,
+  "rollout_cycles": 5,
+  "sub_times": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "full_times": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.25,
+    4.5,
+    4.75,
+    5.0
+  ],
+  "cycle_end_columns": [
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "future_columns": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "qa_ids": [
+    600000,
+    600001,
+    600002,
+    600003
+  ],
+  "rollout_confirmation_ids": [
+    630000,
+    630001,
+    630002,
+    630003,
+    630004,
+    630005,
+    630006,
+    630007,
+    630008,
+    630009,
+    630010,
+    630011,
+    630012,
+    630013,
+    630014,
+    630015,
+    630016,
+    630017,
+    630018,
+    630019,
+    630020,
+    630021,
+    630022,
+    630023,
+    630024,
+    630025,
+    630026,
+    630027,
+    630028,
+    630029,
+    630030,
+    630031,
+    630032,
+    630033,
+    630034,
+    630035,
+    630036,
+    630037,
+    630038,
+    630039,
+    630040,
+    630041,
+    630042,
+    630043,
+    630044,
+    630045,
+    630046,
+    630047,
+    630048,
+    630049,
+    630050,
+    630051,
+    630052,
+    630053,
+    630054,
+    630055,
+    630056,
+    630057,
+    630058,
+    630059
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "width": 20,
+  "modes": 8,
+  "layers": 4,
+  "arms": {
+    "soft_data_only": {
+      "hard_ic": false
+    },
+    "soft_curv_full": {
+      "hard_ic": false
+    },
+    "soft_pde_low": {
+      "hard_ic": false
+    },
+    "soft_band_split_2d": {
+      "hard_ic": false
+    },
+    "hard_ic_data_only": {
+      "hard_ic": true
+    },
+    "band_split_dynamic_2d": {
+      "hard_ic": true
+    }
+  },
+  "primary_contrasts": [
+    [
+      "soft_pde_low_minus_soft_curv_full",
+      "soft_pde_low",
+      "soft_curv_full"
+    ],
+    [
+      "soft_band_split_minus_soft_curv_full",
+      "soft_band_split_2d",
+      "soft_curv_full"
+    ],
+    [
+      "soft_band_split_minus_soft_pde_low",
+      "soft_band_split_2d",
+      "soft_pde_low"
+    ],
+    [
+      "band_split_dynamic_minus_soft_curv_full",
+      "band_split_dynamic_2d",
+      "soft_curv_full"
+    ],
+    [
+      "band_split_dynamic_minus_soft_pde_low",
+      "band_split_dynamic_2d",
+      "soft_pde_low"
+    ],
+    [
+      "band_split_dynamic_minus_soft_band_split",
+      "band_split_dynamic_2d",
+      "soft_band_split_2d"
+    ],
+    [
+      "band_split_dynamic_minus_hard_ic_data_only",
+      "band_split_dynamic_2d",
+      "hard_ic_data_only"
+    ]
+  ],
+  "bootstrap_seed": 2026120844,
+  "bootstrap_replicates": 10000
+}

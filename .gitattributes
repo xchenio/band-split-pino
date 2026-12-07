@@ -1,3 +1,4 @@
 * text=auto eol=lf
+results/**/plan.json -text
 *.npz binary
 *.npy binary

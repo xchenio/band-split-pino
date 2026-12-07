@@ -1,0 +1,240 @@
+{
+  "plan_sha256": "04c687d8ea11eae32432eaf9aa58c0b29b59b49f304813565b497e56a3009178",
+  "backbone": "PeriodicTimeUNet1d",
+  "parameters_real": 34225,
+  "fno_reference_parameters_real": 34209,
+  "fresh_420k_data_sha256": "bd0576d6012eb4b769bc5e5ae5ea7f64c9aea535155a25f629decf086eed8caf",
+  "fresh_420k_confirmation": {
+    "trajectories": 200,
+    "arms": {
+      "unet_soft_data_only": {
+        "primary_field": 0.37603759059855485,
+        "gradient_relative": 0.5763281784635876,
+        "curvature_relative": 1.9978908867655785,
+        "initial_t0_field": 0.43424076731022004,
+        "final_time_field": 0.20680909285693694,
+        "free_energy_mae_5times": 0.3090590475897821,
+        "high_band_65_128_curvature_share": 0.295973876671094,
+        "per_seed_primary": [
+          0.38447658552301933,
+          0.37206860450755536,
+          0.37156758176508975
+        ],
+        "total_free_energy_rises": 98
+      },
+      "unet_soft_curv_full": {
+        "primary_field": 0.41267633699674544,
+        "gradient_relative": 0.45852195089915404,
+        "curvature_relative": 0.6370266957913712,
+        "initial_t0_field": 0.438597517113894,
+        "final_time_field": 0.22528569106182042,
+        "free_energy_mae_5times": 0.3502306162716861,
+        "high_band_65_128_curvature_share": 0.08673908477567004,
+        "per_seed_primary": [
+          0.39258241619120243,
+          0.4596921960594886,
+          0.38575439873954526
+        ],
+        "total_free_energy_rises": 312
+      },
+      "unet_soft_pde_low": {
+        "primary_field": 0.35299931073127655,
+        "gradient_relative": 0.44581306422569034,
+        "curvature_relative": 1.445731579223268,
+        "initial_t0_field": 0.4412984406290717,
+        "final_time_field": 0.2181453938772988,
+        "free_energy_mae_5times": 0.30484896379716897,
+        "high_band_65_128_curvature_share": 0.40757261636881625,
+        "per_seed_primary": [
+          0.35610068454725347,
+          0.3453284982646118,
+          0.3575687493819643
+        ],
+        "total_free_energy_rises": 53
+      },
+      "unet_soft_band_split": {
+        "primary_field": 0.35211468203612756,
+        "gradient_relative": 0.40992676904123937,
+        "curvature_relative": 0.8404455890794965,
+        "initial_t0_field": 0.4409435427733081,
+        "final_time_field": 0.21996715583262413,
+        "free_energy_mae_5times": 0.3064704995039945,
+        "high_band_65_128_curvature_share": 0.09375206373009608,
+        "per_seed_primary": [
+          0.35462829249294137,
+          0.3453870807151779,
+          0.35632867290026343
+        ],
+        "total_free_energy_rises": 53
+      },
+      "unet_band_split_dynamic": {
+        "primary_field": 0.10504314825272787,
+        "gradient_relative": 0.26960048961024113,
+        "curvature_relative": 0.7531320503564398,
+        "initial_t0_field": 2.528723910456786e-08,
+        "final_time_field": 0.04860726863584911,
+        "free_energy_mae_5times": 0.04310535626281198,
+        "high_band_65_128_curvature_share": 0.1363932850224441,
+        "per_seed_primary": [
+          0.10299759619922992,
+          0.10656994942536414,
+          0.10556189913358956
+        ],
+        "total_free_energy_rises": 0
+      }
+    },
+    "contrasts": {
+      "soft_pde_low_minus_soft_curv_full": {
+        "left": "unet_soft_pde_low",
+        "right": "unet_soft_curv_full",
+        "mean_difference": -0.05967702626546891,
+        "relative_gain": 0.14460976052023924,
+        "ci95": [
+          -0.07013781383383899,
+          -0.04917678217156171
+        ]
+      },
+      "soft_band_split_minus_soft_curv_full": {
+        "left": "unet_soft_band_split",
+        "right": "unet_soft_curv_full",
+        "mean_difference": -0.06056165496061789,
+        "relative_gain": 0.14675339856255315,
+        "ci95": [
+          -0.07132596725480506,
+          -0.05005447295399443
+        ]
+      },
+      "soft_band_split_minus_soft_pde_low": {
+        "left": "unet_soft_band_split",
+        "right": "unet_soft_pde_low",
+        "mean_difference": -0.0008846286951489747,
+        "relative_gain": 0.0025060351911633198,
+        "ci95": [
+          -0.0013493785636477934,
+          -0.0004456784814671897
+        ]
+      },
+      "soft_band_split_minus_soft_data_only": {
+        "left": "unet_soft_band_split",
+        "right": "unet_soft_data_only",
+        "mean_difference": -0.023922908562427275,
+        "relative_gain": 0.06361839656601398,
+        "ci95": [
+          -0.02924643335708779,
+          -0.018897000662991246
+        ]
+      },
+      "band_split_dynamic_minus_soft_curv_full": {
+        "left": "unet_band_split_dynamic",
+        "right": "unet_soft_curv_full",
+        "mean_difference": -0.30763318874401757,
+        "relative_gain": 0.7454587558443984,
+        "ci95": [
+          -0.31820973604562414,
+          -0.29678587670438455
+        ]
+      },
+      "band_split_dynamic_minus_soft_pde_low": {
+        "left": "unet_band_split_dynamic",
+        "right": "unet_soft_pde_low",
+        "mean_difference": -0.24795616247854865,
+        "relative_gain": 0.7024267610179761,
+        "ci95": [
+          -0.2591081698146246,
+          -0.23626528627810903
+        ]
+      },
+      "band_split_dynamic_minus_soft_data_only": {
+        "left": "unet_band_split_dynamic",
+        "right": "unet_soft_data_only",
+        "mean_difference": -0.2709944423458269,
+        "relative_gain": 0.7206578520899298,
+        "ci95": [
+          -0.2811188252525254,
+          -0.2603013486465403
+        ]
+      }
+    }
+  },
+  "cross_backbone_320k_comparison": {
+    "trajectories": 200,
+    "unet_arms": {
+      "unet_soft_data_only": {
+        "primary_field": 0.3764905447611853,
+        "gradient_relative": 0.5706012280854563,
+        "curvature_relative": 2.008683702002605,
+        "initial_t0_field": 0.4348240208246459,
+        "final_time_field": 0.21019264139065355,
+        "free_energy_mae_5times": 0.3108811846547395,
+        "high_band_65_128_curvature_share": 0.2925457789948522,
+        "per_seed_primary": [
+          0.3812607536607077,
+          0.3750182028174546,
+          0.37319267780539367
+        ],
+        "total_free_energy_rises": 93
+      },
+      "unet_soft_curv_full": {
+        "primary_field": 0.4089581882588618,
+        "gradient_relative": 0.45972658819332207,
+        "curvature_relative": 0.6351131551900627,
+        "initial_t0_field": 0.4387017843018853,
+        "final_time_field": 0.22571334811561483,
+        "free_energy_mae_5times": 0.3508178161843564,
+        "high_band_65_128_curvature_share": 0.08633590317650049,
+        "per_seed_primary": [
+          0.3897193192627413,
+          0.4515627190720685,
+          0.3855925264417757
+        ],
+        "total_free_energy_rises": 326
+      },
+      "unet_soft_pde_low": {
+        "primary_field": 0.35711060791035415,
+        "gradient_relative": 0.44189968706799293,
+        "curvature_relative": 1.4437722876422552,
+        "initial_t0_field": 0.44028947038855143,
+        "final_time_field": 0.21964984011723088,
+        "free_energy_mae_5times": 0.30387011135252706,
+        "high_band_65_128_curvature_share": 0.40324412619980615,
+        "per_seed_primary": [
+          0.3586991488529536,
+          0.3511343715244607,
+          0.36149830335364813
+        ],
+        "total_free_energy_rises": 58
+      },
+      "unet_soft_band_split": {
+        "primary_field": 0.35644561727659035,
+        "gradient_relative": 0.4076632654049859,
+        "curvature_relative": 0.8342218153769275,
+        "initial_t0_field": 0.4401444577875519,
+        "final_time_field": 0.2210961720936725,
+        "free_energy_mae_5times": 0.30508403977232146,
+        "high_band_65_128_curvature_share": 0.09270545557779719,
+        "per_seed_primary": [
+          0.35803375326873627,
+          0.3505635043925729,
+          0.360739594168462
+        ],
+        "total_free_energy_rises": 60
+      },
+      "unet_band_split_dynamic": {
+        "primary_field": 0.09449965714553754,
+        "gradient_relative": 0.2624767801365118,
+        "curvature_relative": 0.7478124955113991,
+        "initial_t0_field": 2.509065056044866e-08,
+        "final_time_field": 0.04685154212820697,
+        "free_energy_mae_5times": 0.038414089729129144,
+        "high_band_65_128_curvature_share": 0.13493950217299566,
+        "per_seed_primary": [
+          0.09241828871572184,
+          0.09335825999071533,
+          0.09772242273017544
+        ],
+        "total_free_energy_rises": 0
+      }
+    }
+  },
+  "confirmation_420k_consumed": true
+}

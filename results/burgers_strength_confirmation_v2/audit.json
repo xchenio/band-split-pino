@@ -1,0 +1,21 @@
+{
+  "plan": "c65e99dea65e5fa44519bebe06a154ec50b0151edee37f7b4eebac6356f716db",
+  "reread_hdf5": true,
+  "replays": 12,
+  "device": "cpu",
+  "max_absolute_per_sample_error_difference": 4.5165824591464343e-07,
+  "run_sha256": {
+    "physics_r3_s0": "134328255c38e215e4cddf5d91e2a70d3bf24db1c11ae8e55b80a34c1d8e2396",
+    "physics_r3_s1": "c2db2c7daf2dd8a1391e8b896ebaa629aa96826c2779e2990b358c76c485bedb",
+    "physics_r3_s2": "36d9ea5be1424df3b41e254d53328208e00bca75139613434f77b2b23d655c67",
+    "curvature_r1_s0": "ab774828e413a422d1264b650b8cec91f7488d8be16786a2f28f51f6e2043d0a",
+    "curvature_r1_s1": "8e8532ff96251368472fea69efb533ccb2da02581a6fcaa583f383b0ef79f6f1",
+    "curvature_r1_s2": "76749a3edb18c2269f42f172f6afdb11a84491bc0cabaee418e7fcde255c08be",
+    "physics_r0.3_s0": "bc4ff9a5c60c2cce5173c21523820bf68ae3fae5c5ffcf3682eed2e78e5c5825",
+    "physics_r0.3_s1": "2aff8a1c3631a4f0ce9b6a69db6f5ea8c3a4bfcff59d5085443b710ff5e3d4fa",
+    "physics_r0.3_s2": "7ceab9526f8fd69db49d18c6b3fcdc368e6fe8f60ff76834b0bdcba2b0d223dc",
+    "curvature_r0.3_s0": "9977eef2c9ad3bc069eff9110abb0a53c7b98384aae49cb4ec9066ed4be1b049",
+    "curvature_r0.3_s1": "2aa2e5d80723106d85a2f500e7d1a5afcd11ecbe42f8cc5118f4a99ee4096232",
+    "curvature_r0.3_s2": "712c11a783886924e0093ba3022c6d147515f1e5629f8b78fd7e9fed178f221e"
+  }
+}

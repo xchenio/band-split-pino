@@ -1,0 +1,40 @@
+{
+  "identity": {
+    "config": {
+      "seed": 106,
+      "kind": "curvature",
+      "strength": 1.0,
+      "steps": 750,
+      "width": 16,
+      "modes": 16,
+      "layers": 4,
+      "lr": 0.0003,
+      "lr_min": 1e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 16,
+      "eval_every": 250,
+      "checkpoint_every": 50,
+      "diffusion": 0.0003183098861837907,
+      "resolved_max_mode": 16
+    },
+    "context": {
+      "plan": "9bc6f722bca879ea9de0bd10736fa984f7397f302e4b65cfc0224f5489cf0a07",
+      "parent_data": {
+        "plan": "2a11d399dc54c2beca63d692b417d5b2fdeee088b282aa7a567391baa1c5df3f",
+        "data_sha256": "43d838bb40737afb1431f8188f56701ae9ba2af84bd258f237d81f57f655d25b"
+      },
+      "replicate": 6,
+      "split_digest": "1e7acfcc85e261d08f0991575b2e0cb8a43c2f9fbf7c165d3c09ad894d437af9"
+    },
+    "warm_sha256": "b4ce13bf27b26dfa3a12562836bbd49053b78807786ca28eebf3fba17e1e4530",
+    "environment": {
+      "python": "3.11.16",
+      "torch": "2.14.0+cu130",
+      "numpy": "2.4.6",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cuda": "13.0"
+    }
+  },
+  "status": "completed"
+}
