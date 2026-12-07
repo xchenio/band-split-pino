@@ -43,16 +43,37 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Summary of the 7 Pre-Registered Studies Archived in `results/`
+## Summary of the 7 Pre-Registered Studies
 
-| Study | PDE & Supervision | Backbone (`~34.2k` params) | Cohort & Registry | Headline Outcome |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Calibration & Parity** (`burgers_strength_apex_v1`, `burgers_strength_confirmation_v2`, `burgers_multiseed_unconditional_v1`) | 1D viscous Burgers ($\nu=10^{-3}/\pi$), dense 5-time labels | `TimeFNO1d` (`34,209`) | 7-pt grid `{0.03..30}`, `500` + `1,000` + `171` blind holdouts, `8` fresh `100/200` splits | Strict interior PDE apex at $\rho=3$ (`0.262428`); `< 0.3%` unconditional parity with calibrated curvature (`-0.000735`, 95% CI `[-0.002668, +0.000990]`, $p=0.484$). |
-| **2. Convex-Relaxation Hard-IC** (`burgers_filtered_hard_ic_v1`) | 1D viscous Burgers, `2×2` Hard-IC factorial + 101-step shock evaluation | `GeneralizedHardICFNO1d` (`34,209`) | `100` train / `200` val $\times$ 101 dense steps $t \in [0, 1]$ | Cuts Hard-IC error by **41.82%** (`0.432020 -> 0.251328`), beats best Soft-IC PDE (`0.262428`, `-4.23%`) with `0.000000` (`0` ULP) $t=0$ error. |
-| **3. Sparse Reaction–Diffusion** (`band_split_pino_1d_v1`, `allen_energy_diagnostic_v1`) | 1D periodic Allen–Cahn, sparse endpoints $t \in \{0, 0.5\}$ | `PositionTimeFNO1d` (`34,209`) | `200` fresh blind cases (`320000..320199`) | Interior `RelL2 = 0.107032` (`-14.19%` vs full smoothing), `-41.64%` Ginzburg–Landau free-energy MAE (`0.043098`), `0 / 2,400` thermodynamic rises, `10.4x` high-mode curvature suppression. |
-| **4. Cross-Backbone Spatial U-Net** (`cross_backbone_band_split_v1`) | 1D periodic Allen–Cahn, sparse endpoints $t \in \{0, 0.5\}$ | `PeriodicTimeUNet1d` (`34,225`, zero FFT layers) | `200` fresh blind cases (`420000..420199`) + shared `320k` | Cuts pure-CNN interior error by **74.55%** (`0.412676 -> 0.105043`), eliminates all `312` free-energy rises (`0 / 2,400`), reaches `0.094500` on `320k` (surpassing FNO). |
-| **5. 2D Single-Horizon Vorticity NS** (`vorticity2d_fno_v1`) | 2D Kolmogorov Navier–Stokes ($\nu=10^{-3}$), endpoints $t \in \{0, 1\}$ | `TimeFNO2d` (`12×12` modes, width `20`) | `100` fresh blind cases (`530000..530099`, $128^2 \to 64^2$) | Soft Band-Split `0.245461` (`-12.02%` vs smoothing, best $E(k)$ `1.4111`); Band-Split Dynamic 2D `0.232077` (`-16.82%`, velocity `0.094399`). |
-| **6. 2D Zero-Shot `5×` Long Rollout** (`vorticity2d_rollout_v1`) | 2D Kolmogorov Navier–Stokes, 5 autoregressive cycles $t \in [0, 5]$ (21 steps) | Frozen `TimeFNO2d` checkpoints (zero retraining) | `60` fresh blind cases (`630000..630059`, $128^2 \to 64^2$) | Unregularized low-PDE drifts past smoothing (`0.4836 > 0.4776` at $t=5$); Band-Split Dynamic 2D enforces `0.000000` stitch jump, `-65.7%` enstrophy MAE, `-11.38%` $t=5$ vorticity (`0.423255`), and `-20.9%` velocity (`0.315304`). |
+| # | Study & PDE Regime | Backbone | Key Quantitative Finding |
+| :---: | :--- | :--- | :--- |
+| **1** | **[Strength Calibration](results/burgers_strength_apex_v1/)**<br>1D Burgers, dense 5-time | 1D Time-FNO<br>(34,209 params) | Strict interior PDE optimum at $`\rho = 3`$ (`0.2624`);<br>`+0.23%` parity on [1,000](results/burgers_strength_confirmation_v2/) & [171](results/band_split_pino_1d_v1/) blind holdouts. |
+| **2** | **[Multi-Split Parity](results/burgers_multiseed_unconditional_v1/)**<br>1D Burgers, 8 fresh splits | 1D Time-FNO<br>(32 fresh fits) | `8/8` wins over data-only ($`p = 0.0078`$); unconditional<br>PDE vs. curvature diff `-0.0007` ($`p = 0.484`$). |
+| **3** | **[Convex-Relax Hard-IC](results/burgers_filtered_hard_ic_v1/)**<br>1D Burgers, 101-step shock | Convex-Relax FNO<br>(34,209 params) | Cuts Hard-IC error by **41.82%** (`0.4320` → `0.2513`);<br>beats Soft-IC PDE (**-4.23%**) with `0`-ULP $`t = 0`$ error. |
+| **4** | **[Sparse 1D Band-Split](results/band_split_pino_1d_v1/)**<br>1D Allen–Cahn, endpoints | Periodic 1D FNO<br>(34,209 params) | Interior `RelL2 = 0.1070` (**-14.19%** vs. smoothing);<br>**-41.64%** [free-energy MAE](results/allen_energy_diagnostic_v1/), `10.4×` tail suppression. |
+| **5** | **[Non-Spectral U-Net](results/cross_backbone_band_split_v1/)**<br>1D Allen–Cahn, endpoints | Spatial 1D U-Net<br>(34,225, 0 FFT) | Cuts pure-CNN error by **74.55%** (`0.4127` → `0.1050`);<br>`312 → 0` energy violations; `0.0945` on shared `320k`. |
+| **6** | **[2D Vorticity NS](results/vorticity2d_fno_v1/)**<br>2D Kolmogorov, $`t \in [0, 1]`$ | 2D Time-FNO<br>($`64^2`$, $`M = 8`$) | Soft Band-Split `0.2455` (**-12.02%**, best $`E(k)`$ `1.41`);<br>Band-Split Dynamic 2D `0.2321` (**-16.82%**, vel `0.0944`). |
+| **7** | **[2D 5× Long Rollout](results/vorticity2d_rollout_v1/)**<br>2D Kolmogorov, $`t \in [0, 5]`$ | Frozen 2D FNO<br>(zero retraining) | Low-PDE drifts past smoothing at $`t = 5`$; Band-Split 2D<br>cuts enstrophy MAE **65.7%**, $`\omega`$ **-11.38%**, $`\mathbf{u}`$ **-20.9%**. |
+
+<details>
+<summary><strong>Expand archive directory index &amp; non-overlapping holdout cohorts in <code>results/</code></strong></summary>
+
+<br>
+
+| Archive Directory | Evaluation Cohort & Non-Overlapping Trajectory IDs |
+| :--- | :--- |
+| `results/burgers_strength_apex_v1/` | 7-point logarithmic calibration grid $`\rho \in \{0.03, 0.1, 0.3, 1, 3, 10, 30\}`$ on 200 registered validation cases |
+| `results/fno_regularization_confirmation_v1/` | Initial 500-trajectory blind PDEBench Burgers holdout ($`\rho = 0.3`$ grid, 5 Bonferroni contrasts) |
+| `results/burgers_strength_confirmation_v2/` | Expanded 1,000-trajectory blind PDEBench Burgers holdout (12,000 per-case scores, $`\rho_{\mathrm{PDE}}=3`$ vs. $`\rho_{\mathrm{curv}}=1`$) |
+| `results/burgers_multiseed_unconditional_v1/` | 8 independent `100 train / 200 val` splits × fresh initializations (24 continuation runs) |
+| `results/burgers_filtered_hard_ic_v1/` | `2×2` Hard-IC factorial ablation across 200 validation cases × 101 dense steps $`t \in [0.00, 1.00]`$ |
+| `results/band_split_pino_1d_v1/` | 200 fresh Allen–Cahn cases (`320000..320199`) + final 171 untouched blind Burgers cases |
+| `results/allen_energy_diagnostic_v1/` | 24,000 per-trajectory Ginzburg–Landau free-energy rows across 200 fresh Allen–Cahn cases (`320k`) |
+| `results/cross_backbone_band_split_v1/` | 200 fresh Allen–Cahn cases (`420000..420199`) + cross-backbone comparison on `320000..320199` |
+| `results/vorticity2d_fno_v1/` | 100 fresh 2D Navier–Stokes cases (`530000..530099`, $`128^2 \to 64^2`$; solver QA `500000..500007`) |
+| `results/vorticity2d_rollout_v1/` | 60 fresh 2D `5×` rollout cases (`630000..630059`, 21 snapshots $`t \in [0, 5]`$; solver QA `600000..600003`) |
+
+</details>
 
 ---
 
