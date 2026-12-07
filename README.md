@@ -1,5 +1,8 @@
 # Orthogonal Spectral Band-Splitting and Conservation-Preserving Hard Initial Conditions for Physics-Informed Neural Operators
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24935700.svg)](https://doi.org/10.5281/zenodo.24935700)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Official open-source implementation, pre-registered experimental protocols, pseudospectral reference solvers, unit test suite, and lightweight CPU replay archive for:
 
 > **Orthogonal spectral band-splitting and conservation-preserving hard initial conditions for physics-informed neural operators**  
@@ -95,6 +98,20 @@ python -m unittest discover -s tests -v
 - **1D Burgers (`1D_Burgers_Sols_Nu0.001.hdf5`)**: Publicly hosted on DaRUS ([PDEBench Datasets v8.0, DOI `10.18419/darus-2986`](https://doi.org/10.18419/darus-2986)), SHA-256 `afeeed1c40ce01d2ba5e1702f4f66b6bf95c65943eb0e4847691e9a10d1cb50d`.
 - **1D Allen–Cahn (`200k` dev & `320k` confirmation)**: Included directly in `data/allen_cahn_development.npz` and `results/allen_cahn_fresh_confirmation_v2/confirmation_data.npz` (`50a7375941f2577f10abff9bd70996fd576ebbbcca0c9cb33fd29d5ec15abfed`); `420k` cohort generated deterministically via `scripts/run_cross_backbone_band_split.py`.
 - **2D Kolmogorov Vorticity Navier–Stokes (`500k..530k` & `600k..630k`)**: Generated deterministically from seeded initial-condition IDs via `src/vorticity2d_fno.py` (`128×128` dealiased integrating-factor RK4 downsampled spectrally to `64×64`).
+
+## Citation
+
+```bibtex
+@software{yan2026bandsplit,
+  author    = {Yan, Xiaochen and Li, Shuxuan},
+  title     = {Orthogonal Spectral Band-Splitting and Conservation-Preserving Hard Initial Conditions for Physics-Informed Neural Operators},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {v1.0.0},
+  doi       = {10.5281/zenodo.24935700},
+  url       = {https://doi.org/10.5281/zenodo.24935700}
+}
+```
 
 ## License
 
